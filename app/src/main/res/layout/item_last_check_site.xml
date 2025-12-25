@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/itemLastCheckSiteRoot"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingVertical="8dp"
+    android:paddingHorizontal="16dp"
+    android:background="?attr/selectableItemBackground">
+
+    <!-- Первая строка: URL сайта -->
+    <TextView
+        android:id="@+id/textSiteUrl"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="https://example.com"
+        android:textAppearance="?attr/textAppearanceBodyMedium"
+        android:textStyle="bold"
+        android:textSize="15sp"
+        android:maxLines="2"
+        android:ellipsize="end" />
+
+    <!-- Вторая строка: время запроса и HTTP-код -->
+    <LinearLayout
+        android:id="@+id/rowTimeAndCode"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingTop="2dp">
+
+        <TextView
+            android:id="@+id/textSiteTime"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Время: 0 мс"
+            android:textAppearance="?attr/textAppearanceBodySmall"
+            android:textSize="12sp"
+            android:textColor="@android:color/darker_gray" />
+
+        <TextView
+            android:id="@+id/textSiteCode"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="HTTP 200"
+            android:textAppearance="?attr/textAppearanceBodySmall"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:textColor="@android:color/darker_gray"
+            android:paddingStart="8dp"
+            android:paddingEnd="0dp" />
+    </LinearLayout>
+
+    <!-- Третья строка: результат проверки со статусом -->
+    <TextView
+        android:id="@+id/textSiteResult"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="✓ Доступен"
+        android:textAppearance="?attr/textAppearanceBodySmall"
+        android:textSize="13sp"
+        android:textStyle="bold"
+        android:paddingTop="4dp" />
+
+</LinearLayout>

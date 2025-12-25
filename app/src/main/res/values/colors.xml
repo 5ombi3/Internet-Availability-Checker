@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Базовые цвета приложения -->
+    <color name="purple_200">#BB86FC</color>
+    <color name="purple_500">#6200EE</color>
+    <color name="purple_700">#3700B3</color>
+    <color name="teal_200">#03DAC5</color>
+    <color name="teal_700">#018786</color>
+    <color name="black">#000000</color>
+    <color name="white">#FFFFFF</color>
+
+    <!-- Цвета для статусов интернета -->
+    <color name="status_online">#2E7D32</color>      <!-- зелёный -->
+    <color name="status_restricted">#F9A825</color>  <!-- жёлтый/оранжевый -->
+    <color name="status_offline">#C62828</color>     <!-- красный -->
+    <color name="status_unknown">#757575</color>     <!-- серый -->
+
+    <!-- Цвета темы -->
+    <color name="colorPrimary">@color/purple_500</color>
+    <color name="colorPrimaryVariant">@color/purple_700</color>
+    <color name="colorOnPrimary">@color/white</color>
+
+    <color name="colorSecondary">@color/teal_200</color>
+    <color name="colorSecondaryVariant">@color/teal_700</color>
+    <color name="colorOnSecondary">@color/black</color>
+
+    <color name="colorBackground">@color/white</color>
+    <color name="colorOnBackground">@color/black</color>
+
+    <color name="colorSurface">@color/white</color>
+    <color name="colorOnSurface">@color/black</color>
+
+    <color name="colorError">#B00020</color>
+    <color name="colorOnError">@color/white</color>
+
+</resources>

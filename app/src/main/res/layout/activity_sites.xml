@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Экран управления списками сайтов (SitesActivity).
+
+  Содержит:
+  - AppBar с кнопкой "назад" и заголовком;
+  - секцию "Белый список" с кнопкой добавления и RecyclerView;
+  - секцию "Чёрный список" с кнопкой добавления и RecyclerView;
+  - текстовые плейсхолдеры при пустых списках;
+  - LinearProgressIndicator внизу для отображения операций сохранения (CRUD).
+-->
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/rootSites"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?android:colorBackground">
+
+    <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/appBarSites"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:theme="@style/Theme.InternetChecker">
+
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/toolbarSites"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            app:navigationIcon="@android:drawable/ic_menu_close_clear_cancel"
+            app:title="@string/sites_title" />
+
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <LinearLayout
+        android:id="@+id/contentSites"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:padding="16dp"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+        <!-- Белый список -->
+        <LinearLayout
+            android:id="@+id/headerWhite"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingBottom="4dp">
+
+            <TextView
+                android:id="@+id/textWhiteTitle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/sites_whitelist_title"
+                android:textAppearance="?attr/textAppearanceTitleMedium"
+                android:textStyle="bold" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/buttonAddWhite"
+                style="?attr/materialButtonOutlinedStyle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="+"
+                android:minWidth="0dp"
+                android:paddingHorizontal="8dp" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/textWhiteSubtitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/sites_whitelist_subtitle"
+            android:textAppearance="?attr/textAppearanceBodySmall"
+            android:textColor="@android:color/darker_gray"
+            android:paddingBottom="4dp" />
+
+        <TextView
+            android:id="@+id/textWhiteEmpty"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/sites_empty_whitelist"
+            android:textAppearance="?attr/textAppearanceBodySmall"
+            android:textColor="@android:color/darker_gray"
+            android:visibility="gone"
+            android:paddingVertical="4dp" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recyclerWhite"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:overScrollMode="ifContentScrolls"
+            android:paddingBottom="8dp" />
+
+        <!-- Разделитель между списками -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="8dp" />
+
+        <!-- Чёрный список -->
+        <LinearLayout
+            android:id="@+id/headerBlack"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingBottom="4dp">
+
+            <TextView
+                android:id="@+id/textBlackTitle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/sites_blacklist_title"
+                android:textAppearance="?attr/textAppearanceTitleMedium"
+                android:textStyle="bold" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/buttonAddBlack"
+                style="?attr/materialButtonOutlinedStyle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="+"
+                android:minWidth="0dp"
+                android:paddingHorizontal="8dp" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/textBlackSubtitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/sites_blacklist_subtitle"
+            android:textAppearance="?attr/textAppearanceBodySmall"
+            android:textColor="@android:color/darker_gray"
+            android:paddingBottom="4dp" />
+
+        <TextView
+            android:id="@+id/textBlackEmpty"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/sites_empty_blacklist"
+            android:textAppearance="?attr/textAppearanceBodySmall"
+            android:textColor="@android:color/darker_gray"
+            android:visibility="gone"
+            android:paddingVertical="4dp" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recyclerBlack"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:overScrollMode="ifContentScrolls"
+            android:paddingBottom="8dp" />
+
+        <!-- Кнопка сброса списков к значениям по умолчанию -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/buttonResetToDefaults"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="@string/sites_reset_to_defaults" />
+
+    </LinearLayout>
+
+    <!-- Индикатор сохранения (CRUD-операции) -->
+    <com.google.android.material.progressindicator.LinearProgressIndicator
+        android:id="@+id/progressSaving"
+        android:layout_width="match_parent"
+        android:layout_height="4dp"
+        android:layout_gravity="bottom"
+        android:visibility="gone"
+        android:indeterminate="true" />
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>
