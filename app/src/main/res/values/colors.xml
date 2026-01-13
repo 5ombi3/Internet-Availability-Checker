@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Базовые цвета приложения -->
+    <color name="purple_200">#BB86FC</color>
+    <color name="purple_500">#6200EE</color>
+    <color name="purple_700">#3700B3</color>
+    <color name="teal_200">#03DAC5</color>
+    <color name="teal_700">#018786</color>
+    <color name="black">#000000</color>
+    <color name="white">#FFFFFF</color>
+
+    <!-- Цвета для статусов интернета -->
+    <color name="status_online">#2E7D32</color>      <!-- зелёный -->
+    <color name="status_restricted">#F9A825</color>  <!-- жёлтый/оранжевый -->
+    <color name="status_offline">#C62828</color>     <!-- красный -->
+    <color name="status_unknown">#757575</color>     <!-- серый -->
+
+    <!-- Цвета темы - монохромные -->
+    <color name="colorPrimary">@color/white</color>
+    <color name="colorPrimaryVariant">@color/component_shade_1</color>
+    <color name="colorOnPrimary">@color/black</color>
+
+    <color name="colorSecondary">@color/white</color>
+    <color name="colorSecondaryVariant">@color/component_shade_1</color>
+    <color name="colorOnSecondary">@color/black</color>
+
+    <!-- App background: main theme color changed to dark gray -->
+    <color name="colorBackground">#1F1F1F</color>
+    <color name="colorOnBackground">#E6E6E6</color>
+
+    <!-- Component shades: 3 lighter shades than background -->
+    <color name="component_shade_3">#2B2B2B</color>
+    <color name="component_shade_2">#383838</color>
+    <color name="component_shade_1">#454545</color>
+    
+    <!-- Switch and slider colors (monochrome white) -->
+    <color name="switch_track_active">#FFFFFF</color>
+    <color name="switch_track_inactive">#454545</color>
+
+    <color name="colorSurface">@color/component_shade_2</color>
+    <color name="colorOnSurface">@color/colorOnBackground</color>
+
+    <color name="colorError">#B00020</color>
+    <color name="colorOnError">@color/white</color>
+
+</resources>

@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:padding="16dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="@drawable/dialog_round_dark">
+
+        <TextView
+            android:id="@+id/dialogResultsTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="12dp"
+            android:text="Подробные результаты проверки"
+            android:textAppearance="?attr/textAppearanceTitleMedium"
+            android:textStyle="bold"
+            android:textColor="@color/colorOnBackground" />
+
+        <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/component_shade_2" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="12dp">
+
+            <!-- Summary block -->
+            <TextView
+                android:id="@+id/textResultsSummary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Проверка выполнена: —\nОбщий статус: —"
+                android:textAppearance="?attr/textAppearanceBodyMedium"
+                android:textColor="@color/colorOnBackground"
+                android:paddingBottom="8dp" />
+
+            <!-- White list header -->
+            <TextView
+                android:id="@+id/dialogHeaderWhite"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Белый список"
+                android:textAppearance="?attr/textAppearanceTitleSmall"
+                android:textStyle="bold"
+                android:textColor="@color/colorOnBackground"
+                android:paddingTop="8dp"
+                android:paddingBottom="6dp" />
+
+            <!-- Example entry item (to be inflated by adapter in code) -->
+            <LinearLayout
+                android:id="@+id/sampleResultItem"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:padding="8dp"
+                android:gravity="center_vertical">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/sampleSiteTitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="example.com"
+                        android:textAppearance="?attr/textAppearanceBodyMedium"
+                        android:textColor="@color/colorOnBackground" />
+
+                    <TextView
+                        android:id="@+id/sampleSiteSubtitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Успешно · 120мс"
+                        android:textAppearance="?attr/textAppearanceBodySmall"
+                        android:textColor="@color/colorOnBackground" />
+                </LinearLayout>
+
+                <ImageView
+                    android:id="@+id/sampleSiteStatusIcon"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:src="@drawable/ic_check_circle_green" />
+
+            </LinearLayout>
+
+            <!-- Black list header placeholder -->
+            <TextView
+                android:id="@+id/dialogHeaderBlack"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Чёрный список"
+                android:textAppearance="?attr/textAppearanceTitleSmall"
+                android:textStyle="bold"
+                android:textColor="@color/colorOnBackground"
+                android:paddingTop="12dp"
+                android:paddingBottom="6dp" />
+
+            <!-- Close button -->
+            <Button
+                android:id="@+id/buttonDialogClose"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Закрыть"
+                android:backgroundTint="@color/component_shade_1"
+                android:textColor="@color/white" />
+
+        </LinearLayout>
+    </LinearLayout>
+
+</ScrollView>

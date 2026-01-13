@@ -1,0 +1,43 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.example.internetchecker">
+
+    <!-- Разрешения: интернет и уведомления (Android 13+) -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="Internet Availability Checker"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.InternetChecker">
+
+        <!-- Экран настроек -->
+        <activity
+            android:name=".feature.internetcheck.presentation.settings.SettingsActivity"
+            android:exported="false" />
+
+        <!-- Экран списков сайтов (белый/чёрный) -->
+        <activity
+            android:name=".feature.internetcheck.presentation.sites.SitesActivity"
+            android:exported="false" />
+
+        <!-- Экран последней проверки -->
+        <activity
+            android:name=".feature.internetcheck.presentation.lastcheck.LastCheckActivity"
+            android:exported="false" />
+
+        <!-- Главный экран -->
+        <activity
+            android:name=".feature.internetcheck.presentation.main.MainActivity"
+            android:exported="true"
+            android:theme="@style/Theme.InternetChecker">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+
+</manifest>

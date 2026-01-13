@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Простейшая адаптивная иконка-заглушка.
+  Фоновый цвет и foreground-картинка могут быть переопределены при необходимости.
+-->
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Однотонный фон (можно сделать цветом из ресурсов: @color/....) -->
+    <background android:drawable="@android:color/white" />
+    <!-- Простейшая иконка-заглушка с использованием стандартной системной иконки -->
+    <foreground android:drawable="@android:mipmap/sym_def_app_icon" />
+</adaptive-icon>

@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Экран управления списками сайтов (SitesActivity).
+
+  Содержит:
+  - AppBar с кнопкой "назад" и заголовком;
+  - секцию "Белый список" с кнопкой добавления и RecyclerView;
+  - секцию "Чёрный список" с кнопкой добавления и RecyclerView;
+  - текстовые плейсхолдеры при пустых списках;
+  - LinearProgressIndicator внизу для отображения операций сохранения (CRUD).
+-->
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/rootSites"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?android:colorBackground">
+
+    <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/appBarSites"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/toolbarSites"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            android:background="@color/colorBackground"
+            app:navigationIcon="@drawable/ic_back_circle"
+            app:title="@string/sites_title"
+            app:titleTextAppearance="?attr/textAppearanceTitleMedium" />
+
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <LinearLayout
+        android:id="@+id/contentSites"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="horizontal"
+        android:padding="16dp"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+        <!-- Floating action button to add site (matches Figma FAB) -->
+        <com.google.android.material.floatingactionbutton.FloatingActionButton
+            android:id="@+id/fabAddSite"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|end"
+            android:layout_margin="16dp"
+            android:contentDescription="Добавить сайт"
+            app:backgroundTint="@color/component_shade_1"
+            app:srcCompat="@drawable/ic_add"
+            app:tint="@color/white" />
+
+        <!-- Tabs to switch between White / Black lists -->
+        <com.google.android.material.tabs.TabLayout
+            android:id="@+id/tabLists"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:tabIndicatorColor="@color/colorPrimary"
+            app:tabTextAppearance="?attr/textAppearanceBodyMedium">
+
+            <com.google.android.material.tabs.TabItem
+                android:id="@+id/tabWhite"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Белый" />
+
+            <com.google.android.material.tabs.TabItem
+                android:id="@+id/tabBlack"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Чёрный" />
+        </com.google.android.material.tabs.TabLayout>
+
+        <!-- Container for list pages -->
+        <FrameLayout
+            android:id="@+id/containerLists"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <!-- White list page -->
+            <LinearLayout
+                android:id="@+id/pageWhite"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/textWhiteTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingBottom="4dp"
+                    android:text="@string/sites_whitelist_title"
+                    android:textAppearance="?attr/textAppearanceTitleMedium"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/textWhiteSubtitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingBottom="4dp"
+                    android:text="@string/sites_whitelist_subtitle"
+                    android:textAppearance="?attr/textAppearanceBodySmall"
+                    android:textColor="@color/white"
+                    android:textSize="14sp" />
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/recyclerWhite"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:overScrollMode="ifContentScrolls"
+                    android:paddingBottom="8dp" />
+
+            </LinearLayout>
+
+            <!-- Black list page (hidden by default) -->
+            <LinearLayout
+                android:id="@+id/pageBlack"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <TextView
+                    android:id="@+id/textBlackTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingBottom="4dp"
+                    android:text="@string/sites_blacklist_title"
+                    android:textAppearance="?attr/textAppearanceTitleMedium"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/textBlackSubtitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingBottom="4dp"
+                    android:text="@string/sites_blacklist_subtitle"
+                    android:textAppearance="?attr/textAppearanceBodySmall"
+                    android:textColor="@color/white"
+                    android:textSize="14sp" />
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/recyclerBlack"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:overScrollMode="ifContentScrolls"
+                    android:paddingBottom="8dp" />
+
+            </LinearLayout>
+
+        </FrameLayout>
+
+        <!-- Разделитель между списками -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="8dp" />
+
+        <!-- old separate sections replaced by tab pages above -->
+
+        <!-- Кнопка сброса списков к значениям по умолчанию -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/buttonResetToDefaults"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="@string/sites_reset_to_defaults" />
+
+    </LinearLayout>
+
+    <!-- Индикатор сохранения (CRUD-операции) -->
+    <com.google.android.material.progressindicator.LinearProgressIndicator
+        android:id="@+id/progressSaving"
+        android:layout_width="match_parent"
+        android:layout_height="4dp"
+        android:layout_gravity="bottom"
+        android:visibility="gone"
+        android:indeterminate="true" />
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

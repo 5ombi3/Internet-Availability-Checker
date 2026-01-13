@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:ns1="http://schemas.android.com/tools">
+    <color name="black">#000000</color>
+    <color name="colorBackground">#1F1F1F</color>
+    <color name="colorError">#B00020</color>
+    <color name="colorOnBackground">#E6E6E6</color>
+    <color name="colorOnError">@color/white</color>
+    <color name="colorOnPrimary">@color/black</color>
+    <color name="colorOnSecondary">@color/black</color>
+    <color name="colorOnSurface">@color/colorOnBackground</color>
+    <color name="colorPrimary">@color/white</color>
+    <color name="colorPrimaryVariant">@color/component_shade_1</color>
+    <color name="colorSecondary">@color/white</color>
+    <color name="colorSecondaryVariant">@color/component_shade_1</color>
+    <color name="colorSurface">@color/component_shade_2</color>
+    <color name="component_shade_1">#454545</color>
+    <color name="component_shade_2">#383838</color>
+    <color name="component_shade_3">#2B2B2B</color>
+    <color name="purple_200">#BB86FC</color>
+    <color name="purple_500">#6200EE</color>
+    <color name="purple_700">#3700B3</color>
+    <color name="status_offline">#C62828</color>
+    <color name="status_online">#2E7D32</color>
+    <color name="status_restricted">#F9A825</color>
+    <color name="status_unknown">#757575</color>
+    <color name="switch_track_active">#FFFFFF</color>
+    <color name="switch_track_inactive">#454545</color>
+    <color name="teal_200">#03DAC5</color>
+    <color name="teal_700">#018786</color>
+    <color name="white">#FFFFFF</color>
+    <dimen name="card_stroke_width">2dp</dimen>
+    <dimen name="chip_corner_radius">12dp</dimen>
+    <dimen name="large_button_height">56dp</dimen>
+    <string name="action_retry">Повторить</string>
+    <string name="app_name">Internet Availability Checker</string>
+    <string name="check_duration_ms">Время проверки: %1$d мс</string>
+    <string name="check_now">Проверить сейчас</string>
+    <string name="checking_now">Проверка...</string>
+    <string name="error_adding_site">Ошибка добавления сайта</string>
+    <string name="error_generic">Произошла ошибка</string>
+    <string name="error_loading_settings">Ошибка загрузки настроек</string>
+    <string name="error_loading_sites">Ошибка загрузки списков сайтов</string>
+    <string name="error_removing_site">Ошибка удаления сайта</string>
+    <string name="error_saving_settings">Ошибка сохранения настроек</string>
+    <string name="error_updating_site">Ошибка обновления сайта</string>
+    <string name="interval_10_min">Каждые 10 минут</string>
+    <string name="interval_30_min">Каждые 30 минут</string>
+    <string name="interval_5_min">Каждые 5 минут</string>
+    <string name="interval_60_min">Каждый час</string>
+    <string name="interval_format_minutes">%1$d мин</string>
+    <string name="last_check">Последняя проверка</string>
+    <string name="last_check_never">Пока не проверяли</string>
+    <string name="last_check_prefix">Последняя проверка: %1$s</string>
+    <string name="settings_background_checks">Фоновая проверка</string>
+    <string name="settings_background_checks_summary">
+        Проверять состояние интернета, когда приложение закрыто
+    </string>
+    <string name="settings_check_interval">Интервал проверки</string>
+    <string name="settings_notifications">Уведомления</string>
+    <string name="settings_notifications_enabled">Включить уведомления</string>
+    <string name="settings_notifications_interval">
+        Минимальный интервал между уведомлениями
+    </string>
+    <string name="settings_notifications_lost">Уведомлять при потере интернета</string>
+    <string name="settings_notifications_restored">Уведомлять при восстановлении</string>
+    <string name="settings_request_timeout">Таймаут HTTP-запросов</string>
+    <string name="settings_site_lists">Списки сайтов</string>
+    <string name="settings_site_lists_summary">
+        Белый и чёрный списки сайтов для проверки
+    </string>
+    <string name="settings_title">Настройки</string>
+    <string name="sites_add_black">Добавить в чёрный список</string>
+    <string name="sites_add_button">Добавить</string>
+    <string name="sites_add_url_error_empty">Введите URL</string>
+    <string name="sites_add_url_error_scheme">
+        URL должен начинаться с http:// или https://
+    </string>
+    <string name="sites_add_url_hint">https://example.com</string>
+    <string name="sites_add_url_label">URL сайта</string>
+    <string name="sites_add_white">Добавить в белый список</string>
+    <string name="sites_blacklist_subtitle">
+        Популярные сайты, используемые для проверки «нормального» интернета
+    </string>
+    <string name="sites_blacklist_title">Чёрный список</string>
+    <string name="sites_cancel">Отмена</string>
+    <string name="sites_delete_confirm">Удалить</string>
+    <string name="sites_delete_message">
+        Удалить сайт
+        %1$s
+        из %2$s?
+    </string>
+    <string name="sites_delete_title">Удалить сайт</string>
+    <string name="sites_edit_title">Редактировать сайт</string>
+    <string name="sites_empty_blacklist">Пока нет сайтов в чёрном списке.</string>
+    <string name="sites_empty_whitelist">Пока нет сайтов в белом списке.</string>
+    <string name="sites_reset_to_defaults">Сбросить к значениям по умолчанию</string>
+    <string name="sites_save">Сохранить</string>
+    <string name="sites_title">Списки сайтов</string>
+    <string name="sites_type_black">чёрного списка</string>
+    <string name="sites_type_white">белого списка</string>
+    <string name="sites_whitelist_subtitle">
+        Сайты, которые считаются разрешёнными (инфраструктурные, системные)
+    </string>
+    <string name="sites_whitelist_title">Белый список</string>
+    <string name="status_offline">Интернета нет</string>
+    <string name="status_online">Интернет доступен</string>
+    <string name="status_restricted">Интернет ограничен</string>
+    <string name="status_unknown">Статус неизвестен</string>
+    <string name="theme_name">Theme.InternetChecker</string>
+    <string name="timeout_default_label">Таймаут: 5 с</string>
+    <string name="timeout_format_seconds">Таймаут: %1$d с</string>
+    <style name="TabTextAppearance" parent="TextAppearance.MaterialComponents.Button">
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">@color/white</item>
+    </style>
+    <style name="Theme.InternetChecker" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        
+        <item name="colorPrimary">@color/colorPrimary</item>
+        <item name="colorPrimaryVariant">@color/colorPrimaryVariant</item>
+        <item name="colorOnPrimary">@color/colorOnPrimary</item>
+
+        <item name="colorSecondary">@color/colorSecondary</item>
+        <item name="colorSecondaryVariant">@color/colorSecondaryVariant</item>
+        <item name="colorOnSecondary">@color/colorOnSecondary</item>
+
+        <item name="android:colorBackground">@color/colorBackground</item>
+        <item name="colorOnBackground">@color/colorOnBackground</item>
+
+        <item name="colorSurface">@color/colorSurface</item>
+        <item name="colorOnSurface">@color/colorOnSurface</item>
+
+        <item name="colorError">@color/colorError</item>
+        <item name="colorOnError">@color/colorOnError</item>
+
+        
+        <item name="android:statusBarColor" ns1:targetApi="l">@color/component_shade_1</item>
+        <item name="android:navigationBarColor" ns1:targetApi="l">@color/colorBackground</item>
+
+        
+        <item name="materialButtonStyle">@style/Widget.InternetChecker.Button</item>
+        <item name="materialCardViewStyle">@style/Widget.InternetChecker.CardView</item>
+        <item name="android:textViewStyle">@style/Widget.InternetChecker.TextView</item>
+        
+    </style>
+    <style name="Theme.InternetChecker.Dialog" parent="ThemeOverlay.MaterialComponents.Dialog">
+        <item name="materialCardViewStyle">@style/Widget.InternetChecker.CardView</item>
+        <item name="android:alertDialogTheme">@style/Theme.InternetChecker.Dialog</item>
+    </style>
+    <style name="Widget.InternetChecker.Button" parent="Widget.MaterialComponents.Button">
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="backgroundTint">@color/component_shade_1</item>
+    </style>
+    <style name="Widget.InternetChecker.CardView" parent="Widget.MaterialComponents.CardView">
+        <item name="cardCornerRadius">16dp</item>
+        <item name="cardUseCompatPadding">true</item>
+        <item name="cardBackgroundColor">@color/component_shade_3</item>
+    </style>
+    <style name="Widget.InternetChecker.CheckButton" parent="Widget.MaterialComponents.Button">
+        <item name="android:background">@drawable/bg_button_check</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textColor">@color/black</item>
+        <item name="android:insetLeft">0dp</item>
+        <item name="android:insetRight">0dp</item>
+    </style>
+    <style name="Widget.InternetChecker.ChipText" parent="TextAppearance.MaterialComponents.Body2">
+        <item name="android:textColor">@color/white</item>
+    </style>
+    <style name="Widget.InternetChecker.TextView" parent="Widget.MaterialComponents.TextView"/>
+    <style name="white">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:paddingTop">4dp</item>
+        <item name="android:paddingBottom">2dp</item>
+    </style>
+</resources>

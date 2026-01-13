@@ -1,0 +1,280 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/rootLastCheck"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_gradient_mono">
+
+    <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/appBarLastCheck"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:theme="@style/Theme.InternetChecker">
+
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/toolbarLastCheck"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            app:navigationIcon="@android:drawable/ic_menu_close_clear_cancel"
+            app:title="@string/last_check" />
+
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <ScrollView
+        android:id="@+id/scrollViewLastCheck"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        android:layout_marginTop="?attr/actionBarSize"
+        android:layout_marginBottom="72dp">
+
+        <LinearLayout
+            android:id="@+id/contentLastCheck"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="12dp">
+            <!-- Карточка с общей информацией о последней проверке -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardLastCheckSummary"
+                android:layout_width="match_parent"
+                android:layout_height="238dp"
+                android:layout_marginBottom="8dp"
+                android:background="@drawable/bg_card_gradient_mono"
+                app:cardCornerRadius="12dp"
+                app:cardElevation="2dp">
+
+                <!-- Accent strip (replace background programmatically per state) -->
+                <View
+                    android:id="@+id/viewLastCheckAccent"
+                    android:layout_width="match_parent"
+                    android:layout_height="11dp"
+                    android:layout_gravity="top"
+                    android:background="@drawable/status_accent_none" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="206dp"
+                    android:orientation="vertical"
+                    android:padding="12dp">
+
+                    <!-- Статус -->
+                    <TextView
+                        android:id="@+id/textLastCheckStatus"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:paddingBottom="6dp"
+                        android:shadowColor="#808080"
+                        android:shadowDx="1"
+                        android:shadowDy="1"
+                        android:shadowRadius="1"
+                        android:text="@string/status_unknown"
+                        android:textColor="@color/white"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/textLastCheckTime"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:paddingBottom="4dp"
+                        android:text="@string/last_check_never"
+                        android:textColor="@color/white"
+                        android:textSize="14sp" />
+
+                    <!-- Время проверки -->
+
+                    <!-- Длительность -->
+
+                    <!-- Агрегаты по белому/чёрному спискам -->
+
+                    <LinearLayout
+                        android:layout_width="180dp"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:paddingTop="6dp">
+
+                        <TextView
+                            android:id="@+id/chipLastWhite"
+                            style="@style/Widget.InternetChecker.ChipText"
+                            android:layout_width="match_parent"
+                            android:layout_height="55dp"
+                            android:layout_marginEnd="8dp"
+                            android:padding="6dp"
+                            android:text="0 доступно" />
+
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/chipLastBlack"
+                        style="@style/Widget.InternetChecker.ChipText"
+                        android:layout_width="180dp"
+                        android:layout_height="69dp"
+                        android:padding="6dp"
+                        android:text="0 недоступно" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Текст при отсутствии данных о последней проверке -->
+            <TextView
+                android:id="@+id/textLastCheckEmpty"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/last_check_never"
+                android:textSize="14sp"
+                android:textColor="@color/white"
+                android:gravity="center_horizontal"
+                android:padding="16dp"
+                android:visibility="gone" />
+
+            <!-- Белый список -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                app:cardElevation="2dp"
+                app:cardCornerRadius="12dp"
+                android:background="@drawable/bg_card_gradient_mono">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="12dp">
+
+                    <TextView
+                        android:id="@+id/textHeaderWhite"
+                        android:text="@string/sites_whitelist_title"
+                        style="@style/white" />
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/recyclerLastCheckWhite"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="10dp"
+                        android:textColor="@color/white"
+                        android:overScrollMode="ifContentScrolls" />
+
+                    <TextView
+                        android:id="@+id/textWhiteEmpty"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Нет сайтов в белом списке"
+                        android:textSize="14sp"
+                        android:textColor="@color/component_shade_2"
+                        android:padding="8dp"
+                        android:visibility="gone" />
+
+                    <TextView
+                        android:id="@+id/textListWhiteDump"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text=""
+                        android:textSize="14sp"
+                        android:textColor="@color/white"
+                        android:padding="8dp"
+                        android:visibility="gone" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Чёрный список -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                app:cardElevation="2dp"
+                app:cardCornerRadius="12dp"
+                android:background="@drawable/bg_card_gradient_mono">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="12dp">
+
+                    <TextView
+                        android:id="@+id/textHeaderBlack"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/sites_blacklist_title"
+                        android:textSize="14sp"
+                        android:textColor="@color/white"
+                        android:textStyle="bold"
+                        android:paddingTop="4dp"
+                        android:paddingBottom="2dp" />
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/recyclerLastCheckBlack"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="8dp"
+                        android:overScrollMode="ifContentScrolls" />
+
+                    <TextView
+                        android:id="@+id/textBlackEmpty"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Нет сайтов в чёрном списке"
+                        android:textColor="@color/white"
+                        android:textSize="14sp"
+                        android:padding="8dp"
+                        android:visibility="gone" />
+
+                    <TextView
+                        android:id="@+id/textListBlackDump"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text=""
+                        android:textSize="14sp"
+                        android:textColor="@color/white"
+                        android:padding="8dp"
+                        android:visibility="gone" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Download button -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                app:cardElevation="2dp"
+                app:cardCornerRadius="12dp"
+                android:background="@drawable/bg_card_gradient_mono">
+
+                <LinearLayout
+                    android:id="@+id/buttonDownload"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="12dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:foreground="?attr/selectableItemBackground">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Скачать"
+                        android:textSize="14sp"
+                        android:textColor="@color/white"
+                        android:textStyle="bold"
+                        android:gravity="center" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- Bottom navigation -->
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/bottomNavigation"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:background="@drawable/bg_bottom_nav"
+        app:itemIconTint="@color/nav_item_color"
+        app:itemTextColor="@color/nav_item_color"
+        app:menu="@menu/bottom_nav_menu" />
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

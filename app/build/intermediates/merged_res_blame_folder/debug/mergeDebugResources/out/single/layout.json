@@ -1,0 +1,38 @@
+[
+    {
+        "merged": "C:\\Users\\Zombie\\.gradle\\daemon\\9.0-milestone-1\\com.example.internetchecker.app-mergeDebugResources-3:\\layout\\activity_last_check.xml",
+        "source": "C:\\Users\\Zombie\\.gradle\\daemon\\9.0-milestone-1\\com.example.internetchecker.app-main-6:\\layout\\activity_last_check.xml"
+    },
+    {
+        "merged": "C:\\Users\\Zombie\\.gradle\\daemon\\9.0-milestone-1\\com.example.internetchecker.app-mergeDebugResources-3:\\layout\\item_site_entry.xml",
+        "source": "C:\\Users\\Zombie\\.gradle\\daemon\\9.0-milestone-1\\com.example.internetchecker.app-main-6:\\layout\\item_site_entry.xml"
+    },
+    {
+        "merged": "C:\\Users\\Zombie\\.gradle\\daemon\\9.0-milestone-1\\com.example.internetchecker.app-mergeDebugResources-3:\\layout\\activity_settings.xml",
+        "source": "C:\\Users\\Zombie\\.gradle\\daemon\\9.0-milestone-1\\com.example.internetchecker.app-main-6:\\layout\\activity_settings.xml"
+    },
+    {
+        "merged": "C:\\Users\\Zombie\\.gradle\\daemon\\9.0-milestone-1\\com.example.internetchecker.app-mergeDebugResources-3:\\layout\\item_last_check_site.xml",
+        "source": "C:\\Users\\Zombie\\.gradle\\daemon\\9.0-milestone-1\\com.example.internetchecker.app-main-6:\\layout\\item_last_check_site.xml"
+    },
+    {
+        "merged": "C:\\Users\\Zombie\\.gradle\\daemon\\9.0-milestone-1\\com.example.internetchecker.app-mergeDebugResources-3:\\layout\\activity_main.xml",
+        "source": "C:\\Users\\Zombie\\.gradle\\daemon\\9.0-milestone-1\\com.example.internetchecker.app-main-6:\\layout\\activity_main.xml"
+    },
+    {
+        "merged": "C:\\Users\\Zombie\\.gradle\\daemon\\9.0-milestone-1\\com.example.internetchecker.app-mergeDebugResources-3:\\layout\\activity_sites.xml",
+        "source": "C:\\Users\\Zombie\\.gradle\\daemon\\9.0-milestone-1\\com.example.internetchecker.app-main-6:\\layout\\activity_sites.xml"
+    },
+    {
+        "merged": "C:\\Users\\Zombie\\.gradle\\daemon\\9.0-milestone-1\\com.example.internetchecker.app-mergeDebugResources-3:\\layout\\dialog_add_site.xml",
+        "source": "C:\\Users\\Zombie\\.gradle\\daemon\\9.0-milestone-1\\com.example.internetchecker.app-main-6:\\layout\\dialog_add_site.xml"
+    },
+    {
+        "merged": "C:\\Users\\Zombie\\.gradle\\daemon\\9.0-milestone-1\\com.example.internetchecker.app-mergeDebugResources-3:\\layout\\dialog_results.xml",
+        "source": "C:\\Users\\Zombie\\.gradle\\daemon\\9.0-milestone-1\\com.example.internetchecker.app-main-6:\\layout\\dialog_results.xml"
+    },
+    {
+        "merged": "com.example.internetchecker.app-mergeDebugResources-3:/layout/activity_main.xml",
+        "source": "com.example.internetchecker.app-main-6:/layout/activity_main.xml"
+    }
+]

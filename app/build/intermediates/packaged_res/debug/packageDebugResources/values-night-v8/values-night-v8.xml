@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="chip_error_bg">#C62828</color>
+    <color name="chip_success_bg">#2E7D32</color>
+    <color name="chip_text">#FFFFFF</color>
+    <color name="colorBackground">#0B0B0D</color>
+    <color name="colorOnBackground">#E6E6E6</color>
+    <color name="colorOnPrimary">#FFFFFF</color>
+    <color name="colorOnSecondary">#000000</color>
+    <color name="colorOnSurface">@color/colorOnBackground</color>
+    <color name="colorPrimary">#7C4DFF</color>
+    <color name="colorPrimaryVariant">#5E35B1</color>
+    <color name="colorSecondary">#03DAC5</color>
+    <color name="colorSurface">@color/component_shade_2</color>
+    <color name="component_shade_1">#242326</color>
+    <color name="component_shade_2">#1B1B1D</color>
+    <color name="component_shade_3">#121214</color>
+    <color name="purple_500">#7C4DFF</color>
+    <color name="purple_700">#5E35B1</color>
+    <color name="status_offline">#EF5350</color>
+    <color name="status_online">#2E7D32</color>
+    <color name="status_restricted">#F9A825</color>
+    <color name="status_unknown">#BDBDBD</color>
+</resources>
