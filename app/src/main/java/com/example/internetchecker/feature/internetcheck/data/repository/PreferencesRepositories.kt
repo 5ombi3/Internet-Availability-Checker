@@ -2,6 +2,7 @@ package com.example.internetchecker.feature.internetcheck.data.repository
 
 import android.content.Context
 import android.content.SharedPreferences
+import com.example.internetchecker.core.data.DefaultSites
 import com.example.internetchecker.core.enums.SiteType
 import com.example.internetchecker.feature.internetcheck.domain.entity.CheckInterval
 import com.example.internetchecker.feature.internetcheck.domain.entity.InternetCheckSettings
@@ -180,7 +181,7 @@ class SharedPreferencesSiteListRepository(
         val raw = prefs.getString(KEY_SITES_JSON, null)
         if (raw.isNullOrBlank()) {
             // Первый запуск — инициализируем предустановленными списками
-            val defaults = defaultSites()
+            val defaults = DefaultSites.getAllDefaultSites()
             saveAllSites(defaults)
             return defaults
         }
@@ -199,9 +200,9 @@ class SharedPreferencesSiteListRepository(
                 }
 
                 val enabled = obj.optBoolean("enabled", true)
-                val typeStr = obj.optString("type", SiteType.WHITE.name)
-                val type = runCatching { SiteType.valueOf(typeStr) }
-                    .getOrDefault(SiteType.WHITE)
+                val typeStr = obj.optString("type", com.example.internetchecker.core.enums.SiteType.WHITE.name)
+                val type = runCatching { com.example.internetchecker.core.enums.SiteType.valueOf(typeStr) }
+                    .getOrDefault(com.example.internetchecker.core.enums.SiteType.WHITE)
 
                 val site = SiteEntry(
                     id = idRaw,
@@ -214,7 +215,7 @@ class SharedPreferencesSiteListRepository(
             result
         } catch (_: Exception) {
             // Если что-то пошло не так с JSON — сбрасываем к предустановленным
-            val defaults = defaultSites()
+            val defaults = DefaultSites.getAllDefaultSites()
             saveAllSites(defaults)
             defaults
         }
@@ -239,105 +240,9 @@ class SharedPreferencesSiteListRepository(
      * Сбросить белый и чёрный списки к предустановленным значениям.
      */
     suspend fun resetToDefaults() {
-        val defaults = defaultSites()
+        val defaults = DefaultSites.getAllDefaultSites()
         saveAllSites(defaults)
     }
-
-    /**
-     * Предустановленный набор сайтов:
-     * - Белый список: vk.com, dzen.ru, mail.ru, rutube.ru
-     * - Чёрный список: google.com, wikipedia.org, github.com, youtube.com,
-     *   cloudflare.com, apple.com, microsoft.com, reddit.com, amazon.com, bbc.com
-     */
-    private fun defaultSites(): List<SiteEntry> = listOf(
-        // Белый список (локальные / РФ-сайты)
-        SiteEntry(
-            id = "white_vk",
-            url = "https://vk.com",
-            enabled = true,
-            type = SiteType.WHITE
-        ),
-        SiteEntry(
-            id = "white_dzen",
-            url = "https://dzen.ru",
-            enabled = true,
-            type = SiteType.WHITE
-        ),
-        SiteEntry(
-            id = "white_mail_ru",
-            url = "https://mail.ru",
-            enabled = true,
-            type = SiteType.WHITE
-        ),
-        SiteEntry(
-            id = "white_rutube",
-            url = "https://rutube.ru",
-            enabled = true,
-            type = SiteType.WHITE
-        ),
-
-        // Чёрный список (международные сайты — индикатор полноценного интернета)
-        SiteEntry(
-            id = "black_google",
-            url = "https://www.google.com",
-            enabled = true,
-            type = SiteType.BLACK
-        ),
-        SiteEntry(
-            id = "black_wikipedia",
-            url = "https://www.wikipedia.org",
-            enabled = true,
-            type = SiteType.BLACK
-        ),
-        SiteEntry(
-            id = "black_github",
-            url = "https://github.com",
-            enabled = true,
-            type = SiteType.BLACK
-        ),
-        SiteEntry(
-            id = "black_youtube",
-            url = "https://www.youtube.com",
-            enabled = true,
-            type = SiteType.BLACK
-        ),
-        SiteEntry(
-            id = "black_cloudflare",
-            url = "https://www.cloudflare.com",
-            enabled = true,
-            type = SiteType.BLACK
-        ),
-        SiteEntry(
-            id = "black_apple",
-            url = "https://www.apple.com",
-            enabled = true,
-            type = SiteType.BLACK
-        ),
-        SiteEntry(
-            id = "black_microsoft",
-            url = "https://www.microsoft.com",
-            enabled = true,
-            type = SiteType.BLACK
-        ),
-        SiteEntry(
-            id = "black_reddit",
-            url = "https://www.reddit.com",
-            enabled = true,
-            type = SiteType.BLACK
-        ),
-        SiteEntry(
-            id = "black_amazon",
-            url = "https://www.amazon.com",
-            enabled = true,
-            type = SiteType.BLACK
-        ),
-        SiteEntry(
-            id = "black_bbc",
-            url = "https://www.bbc.com",
-            enabled = true,
-            type = SiteType.BLACK
-        )
-    )
 
     companion object {
         private const val PREFS_NAME_SITES = "internet_checker_sites"

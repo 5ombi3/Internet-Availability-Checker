@@ -80,9 +80,6 @@ public final class ActivityMainBinding implements ViewBinding {
   @NonNull
   public final MaterialTextView textStatus;
 
-  @NonNull
-  public final View viewStatusAccent;
-
   private ActivityMainBinding(@NonNull CoordinatorLayout rootView,
       @NonNull BottomNavigationView bottomNavigation, @NonNull LinearLayout buttonCheckNow,
       @NonNull LinearLayout buttonLastCheck, @NonNull MaterialCardView cardCheckNow,
@@ -92,8 +89,7 @@ public final class ActivityMainBinding implements ViewBinding {
       @NonNull ImageView imageStatusIcon, @NonNull CircularProgressIndicator progressChecking,
       @NonNull CoordinatorLayout rootCoordinator, @NonNull ScrollView scrollView,
       @NonNull MaterialTextView textDuration, @NonNull MaterialTextView textError,
-      @NonNull MaterialTextView textLastCheck, @NonNull MaterialTextView textStatus,
-      @NonNull View viewStatusAccent) {
+      @NonNull MaterialTextView textLastCheck, @NonNull MaterialTextView textStatus) {
     this.rootView = rootView;
     this.bottomNavigation = bottomNavigation;
     this.buttonCheckNow = buttonCheckNow;
@@ -113,7 +109,6 @@ public final class ActivityMainBinding implements ViewBinding {
     this.textError = textError;
     this.textLastCheck = textLastCheck;
     this.textStatus = textStatus;
-    this.viewStatusAccent = viewStatusAccent;
   }
 
   @Override
@@ -247,16 +242,10 @@ public final class ActivityMainBinding implements ViewBinding {
         break missingId;
       }
 
-      id = R.id.viewStatusAccent;
-      View viewStatusAccent = ViewBindings.findChildViewById(rootView, id);
-      if (viewStatusAccent == null) {
-        break missingId;
-      }
-
       return new ActivityMainBinding((CoordinatorLayout) rootView, bottomNavigation, buttonCheckNow,
           buttonLastCheck, cardCheckNow, cardLastCheck, cardStatus, chipAvailable, chipUnavailable,
           circleStatusBg, contentContainer, imageStatusIcon, progressChecking, rootCoordinator,
-          scrollView, textDuration, textError, textLastCheck, textStatus, viewStatusAccent);
+          scrollView, textDuration, textError, textLastCheck, textStatus);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

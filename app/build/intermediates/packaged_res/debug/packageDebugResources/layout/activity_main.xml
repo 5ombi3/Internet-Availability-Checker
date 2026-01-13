@@ -24,7 +24,7 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:fillViewport="true"
-        android:layout_marginBottom="72dp">
+        android:layout_marginBottom="64dp">
 
         <LinearLayout
             android:id="@+id/contentContainer"
@@ -37,23 +37,16 @@
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/cardStatus"
                 android:layout_width="match_parent"
-                android:layout_height="285dp"
+                android:layout_height="320dp"
                 android:layout_marginBottom="24dp"
                 app:cardCornerRadius="16dp"
                 app:cardElevation="4dp"
                 app:cardUseCompatPadding="true">
 
-                <!-- Accent strip (replace background programmatically per state) -->
-                <View
-                    android:id="@+id/viewStatusAccent"
-                    android:layout_width="match_parent"
-                    android:layout_height="12dp"
-                    android:layout_gravity="top"
-                    android:background="@drawable/status_accent_none" />
-
+                
                 <LinearLayout
                     android:layout_width="match_parent"
-                    android:layout_height="256dp"
+                    android:layout_height="match_parent"
                     android:orientation="vertical"
                     android:padding="24dp">
 
@@ -82,7 +75,7 @@
                     <com.google.android.material.textview.MaterialTextView
                         android:id="@+id/textStatus"
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
+                        android:layout_height="30dp"
                         android:gravity="center"
                         android:paddingBottom="8dp"
                         android:text="Статус неизвестен"
@@ -93,7 +86,7 @@
                     <com.google.android.material.textview.MaterialTextView
                         android:id="@+id/textLastCheck"
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
+                        android:layout_height="26dp"
                         android:gravity="center"
                         android:paddingBottom="4dp"
                         android:text="Пока не проверяли"
@@ -111,27 +104,29 @@
                         <TextView
                             android:id="@+id/chipAvailable"
                             style="@style/Widget.InternetChecker.ChipText"
-                            android:layout_width="117dp"
+                            android:layout_width="140dp"
                             android:layout_height="wrap_content"
                             android:layout_marginEnd="8dp"
                             android:background="@drawable/bg_chip_success"
-                            android:padding="6dp"
+                            android:gravity="center"
+                            android:padding="10dp"
                             android:text="0 доступно" />
 
                         <TextView
                             android:id="@+id/chipUnavailable"
                             style="@style/Widget.InternetChecker.ChipText"
-                            android:layout_width="wrap_content"
+                            android:layout_width="139dp"
                             android:layout_height="wrap_content"
                             android:background="@drawable/bg_chip_error"
-                            android:padding="6dp"
+                            android:gravity="center"
+                            android:padding="10dp"
                             android:text="0 недоступно" />
                     </LinearLayout>
 
                     <com.google.android.material.textview.MaterialTextView
                         android:id="@+id/textDuration"
                         android:layout_width="match_parent"
-                        android:layout_height="48dp"
+                        android:layout_height="60dp"
                         android:gravity="center"
                         android:paddingBottom="8dp"
                         android:text=""
@@ -158,7 +153,7 @@
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/cardCheckNow"
                 android:layout_width="364dp"
-                android:layout_height="84dp"
+                android:layout_height="72dp"
                 android:layout_marginBottom="16dp"
                 android:background="@drawable/bg_card_gradient_mono"
                 app:cardCornerRadius="18dp"
@@ -180,7 +175,7 @@
                         android:gravity="center"
                         android:text="@string/check_now"
                         android:textColor="@color/white"
-                        android:textSize="20sp"
+                        android:textSize="18sp"
                         android:textStyle="bold" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
@@ -209,7 +204,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="@string/last_check"
-                        android:textSize="20sp"
+                        android:textSize="16sp"
                         android:textColor="@color/white"
                         android:textStyle="bold"
                         android:gravity="center" />
@@ -230,10 +225,12 @@
     <!-- Bottom navigation with two items: Главная and Настройки -->
     <com.google.android.material.bottomnavigation.BottomNavigationView
         android:id="@+id/bottomNavigation"
+        style="@style/Widget.InternetChecker.BottomNavigation"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="64dp"
         android:layout_gravity="bottom"
         android:background="@drawable/bg_bottom_nav"
+        android:elevation="8dp"
         app:itemIconTint="@color/nav_item_color"
         app:itemTextColor="@color/nav_item_color"
         app:menu="@menu/bottom_nav_menu" />

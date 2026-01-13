@@ -89,9 +89,6 @@ public final class ActivityLastCheckBinding implements ViewBinding {
   @NonNull
   public final MaterialToolbar toolbarLastCheck;
 
-  @NonNull
-  public final View viewLastCheckAccent;
-
   private ActivityLastCheckBinding(@NonNull CoordinatorLayout rootView,
       @NonNull AppBarLayout appBarLastCheck, @NonNull BottomNavigationView bottomNavigation,
       @NonNull LinearLayout buttonDownload, @NonNull MaterialCardView cardLastCheckSummary,
@@ -103,7 +100,7 @@ public final class ActivityLastCheckBinding implements ViewBinding {
       @NonNull TextView textLastCheckEmpty, @NonNull TextView textLastCheckStatus,
       @NonNull TextView textLastCheckTime, @NonNull TextView textListBlackDump,
       @NonNull TextView textListWhiteDump, @NonNull TextView textWhiteEmpty,
-      @NonNull MaterialToolbar toolbarLastCheck, @NonNull View viewLastCheckAccent) {
+      @NonNull MaterialToolbar toolbarLastCheck) {
     this.rootView = rootView;
     this.appBarLastCheck = appBarLastCheck;
     this.bottomNavigation = bottomNavigation;
@@ -126,7 +123,6 @@ public final class ActivityLastCheckBinding implements ViewBinding {
     this.textListWhiteDump = textListWhiteDump;
     this.textWhiteEmpty = textWhiteEmpty;
     this.toolbarLastCheck = toolbarLastCheck;
-    this.viewLastCheckAccent = viewLastCheckAccent;
   }
 
   @Override
@@ -278,18 +274,12 @@ public final class ActivityLastCheckBinding implements ViewBinding {
         break missingId;
       }
 
-      id = R.id.viewLastCheckAccent;
-      View viewLastCheckAccent = ViewBindings.findChildViewById(rootView, id);
-      if (viewLastCheckAccent == null) {
-        break missingId;
-      }
-
       return new ActivityLastCheckBinding((CoordinatorLayout) rootView, appBarLastCheck,
           bottomNavigation, buttonDownload, cardLastCheckSummary, chipLastBlack, chipLastWhite,
           contentLastCheck, recyclerLastCheckBlack, recyclerLastCheckWhite, rootLastCheck,
           scrollViewLastCheck, textBlackEmpty, textHeaderBlack, textHeaderWhite, textLastCheckEmpty,
           textLastCheckStatus, textLastCheckTime, textListBlackDump, textListWhiteDump,
-          textWhiteEmpty, toolbarLastCheck, viewLastCheckAccent);
+          textWhiteEmpty, toolbarLastCheck);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

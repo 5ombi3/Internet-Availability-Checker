@@ -1,32 +1,33 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:ns1="http://schemas.android.com/tools">
+    <color name="accent">#757575</color>
+    <color name="background">#121212</color>
     <color name="black">#000000</color>
-    <color name="colorBackground">#1F1F1F</color>
-    <color name="colorError">#B00020</color>
-    <color name="colorOnBackground">#E6E6E6</color>
-    <color name="colorOnError">@color/white</color>
-    <color name="colorOnPrimary">@color/black</color>
-    <color name="colorOnSecondary">@color/black</color>
-    <color name="colorOnSurface">@color/colorOnBackground</color>
-    <color name="colorPrimary">@color/white</color>
-    <color name="colorPrimaryVariant">@color/component_shade_1</color>
-    <color name="colorSecondary">@color/white</color>
-    <color name="colorSecondaryVariant">@color/component_shade_1</color>
-    <color name="colorSurface">@color/component_shade_2</color>
-    <color name="component_shade_1">#454545</color>
-    <color name="component_shade_2">#383838</color>
-    <color name="component_shade_3">#2B2B2B</color>
-    <color name="purple_200">#BB86FC</color>
-    <color name="purple_500">#6200EE</color>
-    <color name="purple_700">#3700B3</color>
-    <color name="status_offline">#C62828</color>
-    <color name="status_online">#2E7D32</color>
-    <color name="status_restricted">#F9A825</color>
+    <color name="chip_error_bg">#9E9E9E</color>
+    <color name="chip_success_bg">#424242</color>
+    <color name="component_shade_1">#424242</color>
+    <color name="component_shade_2">#616161</color>
+    <color name="component_shade_3">#757575</color>
+    <color name="gray_100">#F5F5F5</color>
+    <color name="gray_200">#EEEEEE</color>
+    <color name="gray_300">#E0E0E0</color>
+    <color name="gray_400">#BDBDBD</color>
+    <color name="gray_50">#FAFAFA</color>
+    <color name="gray_500">#9E9E9E</color>
+    <color name="gray_600">#757575</color>
+    <color name="gray_700">#616161</color>
+    <color name="gray_800">#424242</color>
+    <color name="gray_900">#212121</color>
+    <color name="on_background">#E0E0E0</color>
+    <color name="on_primary">#FFFFFF</color>
+    <color name="primary">#212121</color>
+    <color name="primary_dark">#000000</color>
+    <color name="status_offline">#9E9E9E</color>
+    <color name="status_online">#424242</color>
+    <color name="status_restricted">#616161</color>
     <color name="status_unknown">#757575</color>
-    <color name="switch_track_active">#FFFFFF</color>
-    <color name="switch_track_inactive">#454545</color>
-    <color name="teal_200">#03DAC5</color>
-    <color name="teal_700">#018786</color>
+    <color name="surface">#1E1E1E</color>
+    <color name="switch_track_inactive">#424242</color>
     <color name="white">#FFFFFF</color>
     <dimen name="card_stroke_width">2dp</dimen>
     <dimen name="chip_corner_radius">12dp</dimen>
@@ -111,30 +112,38 @@
     <string name="timeout_format_seconds">Таймаут: %1$d с</string>
     <style name="TabTextAppearance" parent="TextAppearance.MaterialComponents.Button">
         <item name="android:textSize">14sp</item>
-        <item name="android:textColor">@color/white</item>
+        <item name="android:textColor">@color/on_primary</item>
+    </style>
+    <style name="TextAppearance.InternetChecker.BottomNavigation.Active" parent="TextAppearance.MaterialComponents.Caption">
+        <item name="android:textSize">12sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+    <style name="TextAppearance.InternetChecker.BottomNavigation.Inactive" parent="TextAppearance.MaterialComponents.Caption">
+        <item name="android:textSize">12sp</item>
+        <item name="android:fontFamily">sans-serif</item>
     </style>
     <style name="Theme.InternetChecker" parent="Theme.MaterialComponents.DayNight.NoActionBar">
         
-        <item name="colorPrimary">@color/colorPrimary</item>
-        <item name="colorPrimaryVariant">@color/colorPrimaryVariant</item>
-        <item name="colorOnPrimary">@color/colorOnPrimary</item>
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorPrimaryVariant">@color/primary_dark</item>
+        <item name="colorOnPrimary">@color/on_primary</item>
 
-        <item name="colorSecondary">@color/colorSecondary</item>
-        <item name="colorSecondaryVariant">@color/colorSecondaryVariant</item>
-        <item name="colorOnSecondary">@color/colorOnSecondary</item>
+        <item name="colorSecondary">@color/accent</item>
+        <item name="colorSecondaryVariant">@color/accent</item>
+        <item name="colorOnSecondary">@color/on_primary</item>
 
-        <item name="android:colorBackground">@color/colorBackground</item>
-        <item name="colorOnBackground">@color/colorOnBackground</item>
+        <item name="android:colorBackground">@color/background</item>
+        <item name="colorOnBackground">@color/on_background</item>
 
-        <item name="colorSurface">@color/colorSurface</item>
-        <item name="colorOnSurface">@color/colorOnSurface</item>
+        <item name="colorSurface">@color/surface</item>
+        <item name="colorOnSurface">@color/on_background</item>
 
-        <item name="colorError">@color/colorError</item>
-        <item name="colorOnError">@color/colorOnError</item>
+        <item name="colorError">@color/status_offline</item>
+        <item name="colorOnError">@color/on_primary</item>
 
         
-        <item name="android:statusBarColor" ns1:targetApi="l">@color/component_shade_1</item>
-        <item name="android:navigationBarColor" ns1:targetApi="l">@color/colorBackground</item>
+        <item name="android:statusBarColor" ns1:targetApi="l">@color/primary_dark</item>
+        <item name="android:navigationBarColor" ns1:targetApi="l">@color/background</item>
 
         
         <item name="materialButtonStyle">@style/Widget.InternetChecker.Button</item>
@@ -146,25 +155,32 @@
         <item name="materialCardViewStyle">@style/Widget.InternetChecker.CardView</item>
         <item name="android:alertDialogTheme">@style/Theme.InternetChecker.Dialog</item>
     </style>
+    <style name="Widget.InternetChecker.BottomNavigation" parent="Widget.Design.BottomNavigationView">
+        <item name="android:paddingTop">4dp</item>
+        <item name="android:paddingBottom">4dp</item>
+        <item name="itemIconSize">28dp</item> 
+        <item name="itemTextAppearanceActive">@style/TextAppearance.InternetChecker.BottomNavigation.Active</item>
+        <item name="itemTextAppearanceInactive">@style/TextAppearance.InternetChecker.BottomNavigation.Inactive</item>
+    </style>
     <style name="Widget.InternetChecker.Button" parent="Widget.MaterialComponents.Button">
         <item name="android:textAllCaps">false</item>
-        <item name="android:textColor">@color/white</item>
-        <item name="backgroundTint">@color/component_shade_1</item>
+        <item name="android:textColor">@color/on_primary</item>
+        <item name="backgroundTint">@color/primary</item>
     </style>
     <style name="Widget.InternetChecker.CardView" parent="Widget.MaterialComponents.CardView">
         <item name="cardCornerRadius">16dp</item>
         <item name="cardUseCompatPadding">true</item>
-        <item name="cardBackgroundColor">@color/component_shade_3</item>
+        <item name="cardBackgroundColor">@color/surface</item>
     </style>
     <style name="Widget.InternetChecker.CheckButton" parent="Widget.MaterialComponents.Button">
         <item name="android:background">@drawable/bg_button_check</item>
         <item name="android:textAllCaps">false</item>
-        <item name="android:textColor">@color/black</item>
+        <item name="android:textColor">@color/on_background</item>
         <item name="android:insetLeft">0dp</item>
         <item name="android:insetRight">0dp</item>
     </style>
     <style name="Widget.InternetChecker.ChipText" parent="TextAppearance.MaterialComponents.Body2">
-        <item name="android:textColor">@color/white</item>
+        <item name="android:textColor">@color/on_primary</item>
     </style>
     <style name="Widget.InternetChecker.TextView" parent="Widget.MaterialComponents.TextView"/>
     <style name="white">

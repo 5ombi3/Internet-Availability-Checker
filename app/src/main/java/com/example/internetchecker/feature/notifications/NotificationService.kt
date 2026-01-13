@@ -141,6 +141,9 @@ class LocalNotificationService : NotificationService {
                 showInternetRestoredNotification(context)
             }
         }
+        
+        // Дополнительно показываем уведомление о текущем статусе
+        showCurrentStatusNotification(context, result.status)
 
         lastNotificationTimeMs = System.currentTimeMillis()
         this@LocalNotificationService.previousStatus = result.status
@@ -238,12 +241,35 @@ class LocalNotificationService : NotificationService {
     private fun showInternetRestoredNotification(context: Context) {
         val notification = NotificationCompat.Builder(context, channelIdInternet)
             .setSmallIcon(R.mipmap.ic_launcher)
-            .setContentTitle("Интернет восстановлен")
+            .setContentTitle("Интернет доступен")
             .setContentText("Полноценный доступ к интернету снова доступен.")
             .setPriority(NotificationCompat.PRIORITY_HIGH)
             .setAutoCancel(true)
             .build()
 
         NotificationManagerCompat.from(context).notify(2, notification)
+    }
+    
+    private fun showCurrentStatusNotification(context: Context, status: InternetStatus) {
+        val (title, body) = when (status) {
+            InternetStatus.ONLINE -> 
+                "Интернет доступен" to "Полноценный доступ к интернету."
+            InternetStatus.RESTRICTED -> 
+                "Интернет ограничен" to "Доступны только отдельные сайты."
+            InternetStatus.OFFLINE -> 
+                "Интернет недоступен" to "Похоже, интернет не работает."
+            InternetStatus.UNKNOWN -> 
+                "Неизвестный статус" to "Не удалось определить статус интернета."
+        }
+
+        val notification = NotificationCompat.Builder(context, channelIdInternet)
+            .setSmallIcon(R.mipmap.ic_launcher)
+            .setContentTitle(title)
+            .setContentText(body)
+            .setPriority(NotificationCompat.PRIORITY_DEFAULT)
+            .setAutoCancel(true)
+            .build()
+
+        NotificationManagerCompat.from(context).notify(3, notification)
     }
 }

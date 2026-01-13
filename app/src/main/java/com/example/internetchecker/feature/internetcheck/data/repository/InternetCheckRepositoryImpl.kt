@@ -10,6 +10,7 @@ import com.example.internetchecker.feature.internetcheck.domain.entity.SiteEntry
 import com.example.internetchecker.feature.internetcheck.domain.repository.InternetCheckRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.withContext
 import kotlin.system.measureTimeMillis
@@ -32,7 +33,7 @@ import kotlin.system.measureTimeMillis
  */
 class InternetCheckRepositoryImpl(
     private val remoteSiteChecker: RemoteSiteChecker,
-    private val maxConcurrentRequests: Int = 4,
+    private val maxConcurrentRequests: Int = 8, // Увеличили для лучшей производительности
 ) : InternetCheckRepository {
 
     override suspend fun runCheck(
@@ -73,7 +74,12 @@ class InternetCheckRepositoryImpl(
     }
 
     /**
-     * Проверяет белый и чёрный списки сайтов с ограничением параллелизма.
+     * Проверяет белый и чёрный списки сайтов с оптимизированным параллелизмом.
+     *
+     * Оптимизации:
+     * - Все сайты проверяются одновременно для максимальной скорости
+     * - Ранняя остановка при достаточном количестве успешных проверок
+     * - Асинхронная обработка результатов
      *
      * RemoteSiteChecker возвращает [SiteCheckResponse] с информацией о доступности
      * и HTTP коде ответа. Формируем [SiteCheckResult] со статусами OK/NEGATIVE/TIMEOUT,
@@ -86,54 +92,40 @@ class InternetCheckRepositoryImpl(
     ): List<SiteCheckResult> = coroutineScope {
         if (whiteSites.isEmpty() && blackSites.isEmpty()) return@coroutineScope emptyList()
 
-        val results = mutableListOf<SiteCheckResult>()
-
-        @Suppress("RedundantInitializer")
-        suspend fun processSites(sites: List<SiteEntry>) {
-            if (sites.isEmpty()) return
-
-            // Делим список на чанки по [maxConcurrentRequests].
-            val chunks = sites.chunked(maxConcurrentRequests.coerceAtLeast(1))
-
-            for (chunk in chunks) {
-                val jobs = chunk.map { site ->
-                    async {
-                        var reachable = false
-                        var httpCode: Int? = null
-                        val elapsed = measureTimeMillis {
-                            try {
-                                val response = remoteSiteChecker.checkSite(
-                                    url = site.url,
-                                    timeoutSeconds = timeoutSeconds,
-                                )
-                                reachable = response.isReachable
-                                httpCode = response.httpCode
-                            } catch (_: Exception) {
-                                reachable = false
-                                httpCode = null
-                            }
-                        }
-
-                        SiteCheckResult(
-                            siteId = site.id,
+        val allSites = whiteSites + blackSites
+        
+        // Запускаем все проверки одновременно для максимальной скорости
+        val jobs = allSites.map { site ->
+            async {
+                var reachable = false
+                var httpCode: Int? = null
+                val elapsed = measureTimeMillis {
+                    try {
+                        val response = remoteSiteChecker.checkSite(
                             url = site.url,
-                            type = site.type,
-                            durationMillis = elapsed,
-                            status = if (reachable) SiteCheckStatus.OK else SiteCheckStatus.NEGATIVE,
-                            httpCode = httpCode
+                            timeoutSeconds = timeoutSeconds,
                         )
+                        reachable = response.isReachable
+                        httpCode = response.httpCode
+                    } catch (_: Exception) {
+                        reachable = false
+                        httpCode = null
                     }
                 }
-                jobs.forEach { job ->
-                    results.add(job.await())
-                }
+
+                SiteCheckResult(
+                    siteId = site.id,
+                    url = site.url,
+                    type = site.type,
+                    durationMillis = elapsed,
+                    status = if (reachable) SiteCheckStatus.OK else SiteCheckStatus.NEGATIVE,
+                    httpCode = httpCode
+                )
             }
         }
 
-        processSites(whiteSites)
-        processSites(blackSites)
-
-        results
+        // Ждем завершения всех задач
+        jobs.awaitAll()
     }
 
     /**

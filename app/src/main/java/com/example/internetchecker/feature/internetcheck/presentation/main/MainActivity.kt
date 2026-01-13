@@ -1,6 +1,8 @@
 package com.example.internetchecker.feature.internetcheck.presentation.main
 
 import android.os.Bundle
+import android.view.animation.AnimationUtils
+import android.view.animation.AccelerateDecelerateInterpolator
 import com.example.internetchecker.feature.internetcheck.presentation.common.BaseActivity
 import androidx.activity.viewModels
 import androidx.lifecycle.ViewModel
@@ -23,6 +25,7 @@ import com.google.android.material.textview.MaterialTextView
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.view.View
+import android.view.ViewPropertyAnimator
 import android.content.res.ColorStateList
 import android.widget.TextView
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -243,6 +246,7 @@ class MainActivity : BaseActivity() {
 
         // Обработка нажатия на "Проверить сейчас"
         buttonCheckNow.setOnClickListener {
+            animateCheckButton(buttonCheckNow)
             viewModel.checkNow()
         }
 
@@ -294,6 +298,7 @@ class MainActivity : BaseActivity() {
 
                 // Скрываем все элементы статуса до первой проверки
                 val hasFirstCheck = state.lastCheckTimeMillis != null
+                val wasVisible = cardStatus.visibility == android.view.View.VISIBLE
                 cardStatus.visibility = if (hasFirstCheck) android.view.View.VISIBLE else android.view.View.INVISIBLE
                 textLastCheck.visibility = if (hasFirstCheck) android.view.View.VISIBLE else android.view.View.INVISIBLE
                 textDuration.visibility = if (hasFirstCheck) android.view.View.VISIBLE else android.view.View.INVISIBLE
@@ -301,6 +306,11 @@ class MainActivity : BaseActivity() {
                 if (!hasFirstCheck) {
                     textStatus.text = ""
                     return@collect
+                }
+                
+                // Анимируем появление карточки статуса при первой проверке
+                if (hasFirstCheck && !wasVisible) {
+                    animateStatusCard(cardStatus)
                 }
 
                 // Статус
@@ -311,17 +321,24 @@ class MainActivity : BaseActivity() {
                     InternetStatus.UNKNOWN -> "Статус неизвестен"
                 }
 
-                // Цвет индикации статуса — окрашиваем круглый фон и иконку.
+                // Цвет индикации статуса — окрашиваем круглый фон, иконку и обновляем градиент карточки.
                 val colorRes = when (state.status) {
                     InternetStatus.ONLINE -> R.color.status_online
                     InternetStatus.RESTRICTED -> R.color.status_restricted
                     InternetStatus.OFFLINE -> R.color.status_offline
                     InternetStatus.UNKNOWN -> R.color.status_unknown
                 }
+                val backgroundRes = when (state.status) {
+                    InternetStatus.ONLINE -> R.drawable.bg_widget_gradient_online
+                    InternetStatus.RESTRICTED -> R.drawable.bg_widget_gradient_restricted
+                    InternetStatus.OFFLINE -> R.drawable.bg_widget_gradient_offline
+                    InternetStatus.UNKNOWN -> R.drawable.bg_widget_gradient_unknown
+                }
                 try {
                     val color = resources.getColor(colorRes, theme)
                     circleStatusBg.backgroundTintList = ColorStateList.valueOf(color)
                     imageStatusIcon.imageTintList = ColorStateList.valueOf(resources.getColor(android.R.color.white, theme))
+                    cardStatus.setBackgroundResource(backgroundRes)
                 } catch (_: Exception) {}
 
                 // Время последней проверки
@@ -358,6 +375,7 @@ class MainActivity : BaseActivity() {
 
                 // Кнопка и прогресс
                 if (state.isChecking) {
+                    animateProgressIndicator(progressChecking)
                     progressChecking.visibility = android.view.View.VISIBLE
                     buttonCheckNow.isClickable = false
                     // Обновляем текст в TextView внутри LinearLayout
@@ -370,5 +388,62 @@ class MainActivity : BaseActivity() {
                 }
             }
         }
+    }
+    
+    /**
+     * Анимирует появление карточки статуса
+     */
+    private fun animateStatusCard(card: MaterialCardView) {
+        card.alpha = 0f
+        card.translationY = 100f
+        card.animate()
+            .alpha(1f)
+            .translationY(0f)
+            .setDuration(300)
+            .setInterpolator(AccelerateDecelerateInterpolator())
+            .start()
+    }
+    
+    /**
+     * Анимирует кнопку проверки
+     */
+    private fun animateCheckButton(button: LinearLayout) {
+        button.animate()
+            .scaleX(0.95f)
+            .scaleY(0.95f)
+            .setDuration(100)
+            .withEndAction {
+                button.animate()
+                    .scaleX(1f)
+                    .scaleY(1f)
+                    .setDuration(100)
+                    .start()
+            }
+            .start()
+    }
+    
+    /**
+     * Анимирует появление прогресс индикатора
+     */
+    private fun animateProgressIndicator(progress: CircularProgressIndicator) {
+        progress.alpha = 0f
+        progress.scaleX = 0.5f
+        progress.scaleY = 0.5f
+        progress.animate()
+            .alpha(1f)
+            .scaleX(1f)
+            .scaleY(1f)
+            .setDuration(200)
+            .setInterpolator(AccelerateDecelerateInterpolator())
+            .start()
+    }
+    
+    /**
+     * Анимирует изменение цвета статуса
+     */
+    private fun animateStatusColorChange(view: View, targetColor: Int) {
+        val colorAnimation = AnimationUtils.loadAnimation(this, R.anim.fade_in)
+        view.startAnimation(colorAnimation)
+        // Здесь можно добавить более сложную анимацию изменения цвета
     }
 }

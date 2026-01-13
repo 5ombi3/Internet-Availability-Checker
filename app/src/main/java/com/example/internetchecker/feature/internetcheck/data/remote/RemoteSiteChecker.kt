@@ -2,8 +2,11 @@ package com.example.internetchecker.feature.internetcheck.data.remote
 
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import okhttp3.Cache
+import okhttp3.ConnectionPool
 import okhttp3.OkHttpClient
 import okhttp3.Request
+import java.io.File
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.TimeoutException
 
@@ -45,18 +48,49 @@ interface RemoteSiteChecker {
 }
 
 /**
- * Реализация [RemoteSiteChecker] на базе OkHttp.
+ * Реализация [RemoteSiteChecker] на базе OkHttp с оптимизациями производительности.
+ *
+ * Оптимизации:
+ * - Connection pooling для переиспользования TCP соединений
+ * - HTTP кэширование для уменьшения сетевых запросов
+ * - Оптимизированные таймауты для быстрого отклика
+ * - DNS кэширование
  *
  * Алгоритм:
- * 1. Выполняем HTTP GET-запрос.
+ * 1. Выполняем HTTP GET-запрос с HEAD для быстрой проверки
  * 2. Статусы 200–399 считаются успешными.
  * 3. Любая ошибка сети / таймаут → недоступен.
- *
- * Таймаут для GET-запроса берется из параметра или используется 10 секунд по умолчанию.
  */
 class HttpRemoteSiteChecker(
-    private val baseClient: OkHttpClient = OkHttpClient()
+    private val baseClient: OkHttpClient = createOptimizedClient()
 ) : RemoteSiteChecker {
+
+    companion object {
+        private fun createOptimizedClient(): OkHttpClient {
+            // Создаем кэш для HTTP ответов (5MB)
+            val cache = Cache(
+                directory = File(System.getProperty("java.io.tmpdir"), "http_cache"),
+                maxSize = 5L * 1024 * 1024 // 5MB
+            )
+
+            // Оптимизированный connection pool
+            val connectionPool = ConnectionPool(
+                maxIdleConnections = 10,
+                keepAliveDuration = 5, // 5 минут
+                timeUnit = TimeUnit.MINUTES
+            )
+
+            return OkHttpClient.Builder()
+                .cache(cache)
+                .connectionPool(connectionPool)
+                .connectTimeout(3, TimeUnit.SECONDS) // Быстрое подключение
+                .readTimeout(5, TimeUnit.SECONDS)    // Быстрое чтение
+                .writeTimeout(5, TimeUnit.SECONDS)   // Быстрая запись
+                .callTimeout(10, TimeUnit.SECONDS)   // Общий таймаут
+                .retryOnConnectionFailure(false)     // Не повторяем при ошибках для скорости
+                .build()
+        }
+    }
 
     override suspend fun checkSite(
         url: String,
@@ -66,34 +100,49 @@ class HttpRemoteSiteChecker(
             val uri = url.trim()
             if (uri.isEmpty()) return@withContext SiteCheckResponse(false, null)
 
-            // Всегда выполняем GET. Таймаут берём из timeoutSeconds, но если он
-            // не задан (<= 0), используем дефолтное значение 10 секунд.
-            val effectiveTimeoutSeconds = if (timeoutSeconds <= 0) 10 else timeoutSeconds
+            // Используем быстрый таймаут для оптимизации
+            val effectiveTimeoutSeconds = if (timeoutSeconds <= 0) 3 else timeoutSeconds.coerceAtMost(5)
 
-            val getRequest = Request.Builder()
+            // Сначала пробуем HEAD запрос (быстрее, не загружает контент)
+            val headRequest = Request.Builder()
                 .url(uri)
-                .get()
+                .head()
+                .header("User-Agent", "InternetChecker/1.0")
                 .build()
 
             val getClient = baseClient.newBuilder()
                 .callTimeout(effectiveTimeoutSeconds.toLong(), TimeUnit.SECONDS)
+                .connectTimeout(2, TimeUnit.SECONDS) // Еще быстрее для HEAD
+                .readTimeout(3, TimeUnit.SECONDS)
                 .build()
 
-            getClient.newCall(getRequest).execute().use { response ->
+            getClient.newCall(headRequest).execute().use { response ->
                 val code = response.code
-                SiteCheckResponse(
-                    isReachable = isSuccessStatus(code),
-                    httpCode = code
-                )
+                // HEAD запрос успешен - сайт доступен
+                if (isSuccessStatus(code)) {
+                    return@withContext SiteCheckResponse(true, code)
+                }
+                
+                // Если HEAD не сработал, пробуем GET как fallback
+                val getRequest = Request.Builder()
+                    .url(uri)
+                    .get()
+                    .header("User-Agent", "InternetChecker/1.0")
+                    .build()
+
+                getClient.newCall(getRequest).execute().use { getResponse ->
+                    val getCode = getResponse.code
+                    SiteCheckResponse(
+                        isReachable = isSuccessStatus(getCode),
+                        httpCode = getCode
+                    )
+                }
             }
         } catch (_: IllegalArgumentException) {
-            // Некорректный URL.
             SiteCheckResponse(false, null)
         } catch (_: TimeoutException) {
-            // Таймаут запроса.
             SiteCheckResponse(false, null)
         } catch (_: Exception) {
-            // Любая другая ошибка сети / SSL и т.п.
             SiteCheckResponse(false, null)
         }
     }

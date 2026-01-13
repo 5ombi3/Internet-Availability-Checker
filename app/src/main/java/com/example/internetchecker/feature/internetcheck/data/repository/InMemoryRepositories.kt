@@ -1,5 +1,6 @@
 package com.example.internetchecker.feature.internetcheck.data.repository
 
+import com.example.internetchecker.core.data.DefaultSites
 import com.example.internetchecker.core.enums.SiteType
 import com.example.internetchecker.feature.internetcheck.domain.entity.InternetCheckSettings
 import com.example.internetchecker.feature.internetcheck.domain.entity.SiteEntry
@@ -41,95 +42,7 @@ class InMemorySettingsRepository : SettingsRepository {
  */
 class InMemorySiteListRepository : SiteListRepository {
 
-    private val sites = mutableListOf(
-        // Белый список (российские/локальные ресурсы, по которым считаем "локальный" интернет)
-        SiteEntry(
-            id = "white_vk",
-            url = "https://vk.com",
-            enabled = true,
-            type = SiteType.WHITE
-        ),
-        SiteEntry(
-            id = "white_dzen",
-            url = "https://dzen.ru",
-            enabled = true,
-            type = SiteType.WHITE
-        ),
-        SiteEntry(
-            id = "white_mail_ru",
-            url = "https://mail.ru",
-            enabled = true,
-            type = SiteType.WHITE
-        ),
-        SiteEntry(
-            id = "white_rutube",
-            url = "https://rutube.ru",
-            enabled = true,
-            type = SiteType.WHITE
-        ),
-
-        // Чёрный список (международные сайты — индикаторы полноценного интернета)
-        SiteEntry(
-            id = "black_google",
-            url = "https://www.google.com",
-            enabled = true,
-            type = SiteType.BLACK
-        ),
-        SiteEntry(
-            id = "black_wikipedia",
-            url = "https://www.wikipedia.org",
-            enabled = true,
-            type = SiteType.BLACK
-        ),
-        SiteEntry(
-            id = "black_github",
-            url = "https://github.com",
-            enabled = true,
-            type = SiteType.BLACK
-        ),
-        SiteEntry(
-            id = "black_youtube",
-            url = "https://www.youtube.com",
-            enabled = true,
-            type = SiteType.BLACK
-        ),
-        SiteEntry(
-            id = "black_cloudflare",
-            url = "https://www.cloudflare.com",
-            enabled = true,
-            type = SiteType.BLACK
-        ),
-        SiteEntry(
-            id = "black_apple",
-            url = "https://www.apple.com",
-            enabled = true,
-            type = SiteType.BLACK
-        ),
-        SiteEntry(
-            id = "black_microsoft",
-            url = "https://www.microsoft.com",
-            enabled = true,
-            type = SiteType.BLACK
-        ),
-        SiteEntry(
-            id = "black_reddit",
-            url = "https://www.reddit.com",
-            enabled = true,
-            type = SiteType.BLACK
-        ),
-        SiteEntry(
-            id = "black_amazon",
-            url = "https://www.amazon.com",
-            enabled = true,
-            type = SiteType.BLACK
-        ),
-        SiteEntry(
-            id = "black_bbc",
-            url = "https://www.bbc.com",
-            enabled = true,
-            type = SiteType.BLACK
-        )
-    )
+    private val sites = DefaultSites.getAllDefaultSites().toMutableList()
 
     override suspend fun getWhiteList(): List<SiteEntry> =
         sites.filter { it.type == SiteType.WHITE }

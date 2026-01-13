@@ -31,6 +31,7 @@ import com.google.android.material.appbar.MaterialToolbar
 class LastCheckActivity : BaseActivity() {
 
     private lateinit var toolbar: MaterialToolbar
+    private lateinit var cardLastCheckSummary: com.google.android.material.card.MaterialCardView
     private lateinit var textStatus: TextView
     private lateinit var textTimestamp: TextView
     private lateinit var chipLastWhite: TextView
@@ -62,6 +63,7 @@ class LastCheckActivity : BaseActivity() {
 
     private fun bindViews() {
         toolbar = findViewById(R.id.toolbarLastCheck)
+        cardLastCheckSummary = findViewById(R.id.cardLastCheckSummary)
         textStatus = findViewById(R.id.textLastCheckStatus)
         textTimestamp = findViewById(R.id.textLastCheckTime)
         chipLastWhite = findViewById(R.id.chipLastWhite)
@@ -231,6 +233,15 @@ class LastCheckActivity : BaseActivity() {
             InternetStatus.UNKNOWN -> getString(R.string.status_unknown)
         }
         textStatus.text = statusText
+        
+        // Устанавливаем градиентный фон в зависимости от статуса
+        val backgroundRes = when (result.status) {
+            InternetStatus.ONLINE -> R.drawable.bg_widget_gradient_online
+            InternetStatus.RESTRICTED -> R.drawable.bg_widget_gradient_restricted
+            InternetStatus.OFFLINE -> R.drawable.bg_widget_gradient_offline
+            InternetStatus.UNKNOWN -> R.drawable.bg_widget_gradient_unknown
+        }
+        cardLastCheckSummary.setBackgroundResource(backgroundRes)
 
         // Время проверки
         val ts = java.text.SimpleDateFormat(

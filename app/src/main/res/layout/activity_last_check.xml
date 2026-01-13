@@ -27,7 +27,7 @@
         android:layout_height="match_parent"
         android:fillViewport="true"
         android:layout_marginTop="?attr/actionBarSize"
-        android:layout_marginBottom="72dp">
+        android:layout_marginBottom="64dp">
 
         <LinearLayout
             android:id="@+id/contentLastCheck"
@@ -45,17 +45,10 @@
                 app:cardCornerRadius="12dp"
                 app:cardElevation="2dp">
 
-                <!-- Accent strip (replace background programmatically per state) -->
-                <View
-                    android:id="@+id/viewLastCheckAccent"
-                    android:layout_width="match_parent"
-                    android:layout_height="11dp"
-                    android:layout_gravity="top"
-                    android:background="@drawable/status_accent_none" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
-                    android:layout_height="206dp"
+                    android:layout_height="244dp"
                     android:orientation="vertical"
                     android:padding="12dp">
 
@@ -99,7 +92,7 @@
                             android:id="@+id/chipLastWhite"
                             style="@style/Widget.InternetChecker.ChipText"
                             android:layout_width="match_parent"
-                            android:layout_height="55dp"
+                            android:layout_height="77dp"
                             android:layout_marginEnd="8dp"
                             android:padding="6dp"
                             android:text="0 доступно" />
@@ -110,7 +103,7 @@
                         android:id="@+id/chipLastBlack"
                         style="@style/Widget.InternetChecker.ChipText"
                         android:layout_width="180dp"
-                        android:layout_height="69dp"
+                        android:layout_height="81dp"
                         android:padding="6dp"
                         android:text="0 недоступно" />
                 </LinearLayout>
@@ -269,10 +262,12 @@
     <!-- Bottom navigation -->
     <com.google.android.material.bottomnavigation.BottomNavigationView
         android:id="@+id/bottomNavigation"
+        style="@style/Widget.InternetChecker.BottomNavigation"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="64dp"
         android:layout_gravity="bottom"
         android:background="@drawable/bg_bottom_nav"
+        android:elevation="8dp"
         app:itemIconTint="@color/nav_item_color"
         app:itemTextColor="@color/nav_item_color"
         app:menu="@menu/bottom_nav_menu" />
