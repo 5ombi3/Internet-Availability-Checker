@@ -3888,6 +3888,8 @@ int string action_retry 0x7f10001b
 int string androidx_startup 0x7f10001c
 int string app_name 0x7f10001d
 int string appbar_scrolling_view_behavior 0x7f10001e
+int string available_count 0x7f1000e4
+int string black_list_summary 0x7f1000e5
 int string bottom_sheet_behavior 0x7f10001f
 int string bottomsheet_action_collapse 0x7f100020
 int string bottomsheet_action_expand 0x7f100021
@@ -3917,10 +3919,12 @@ int string error_loading_sites 0x7f100038
 int string error_removing_site 0x7f100039
 int string error_saving_settings 0x7f10003a
 int string error_updating_site 0x7f10003b
+int string example_url 0x7f1000e6
 int string exposed_dropdown_menu_content_description 0x7f10003c
 int string fab_transformation_scrim_behavior 0x7f10003d
 int string fab_transformation_sheet_behavior 0x7f10003e
 int string hide_bottom_view_on_scroll_behavior 0x7f10003f
+int string http_code 0x7f1000e7
 int string icon_content_description 0x7f100040
 int string interval_10_min 0x7f100041
 int string interval_30_min 0x7f100042
@@ -4036,6 +4040,7 @@ int string path_password_eye 0x7f1000af
 int string path_password_eye_mask_strike_through 0x7f1000b0
 int string path_password_eye_mask_visible 0x7f1000b1
 int string path_password_strike_through 0x7f1000b2
+int string request_time_ms 0x7f1000e8
 int string search_menu_title 0x7f1000b3
 int string searchbar_scrolling_view_behavior 0x7f1000b4
 int string searchview_clear_text_content_description 0x7f1000b5
@@ -4085,6 +4090,8 @@ int string status_unknown 0x7f1000e0
 int string theme_name 0x7f1000e1
 int string timeout_default_label 0x7f1000e2
 int string timeout_format_seconds 0x7f1000e3
+int string unavailable_count 0x7f1000e9
+int string white_list_summary 0x7f1000ea
 int style AlertDialog_AppCompat 0x7f110000
 int style AlertDialog_AppCompat_Light 0x7f110001
 int style Animation_AppCompat_Dialog 0x7f110002

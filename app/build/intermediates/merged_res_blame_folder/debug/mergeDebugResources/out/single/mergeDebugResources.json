@@ -24,16 +24,20 @@
         "source": "C:\\Users\\Zombie\\.gradle\\daemon\\9.0-milestone-1\\com.example.internetchecker.app-main-6:\\drawable\\bg_gradient_mono.xml"
     },
     {
+        "merged": "com.example.internetchecker.app-debug-4:/layout_item_site_entry.xml.flat",
+        "source": "com.example.internetchecker.app-main-6:/layout/item_site_entry.xml"
+    },
+    {
         "merged": "C:\\Users\\Zombie\\.gradle\\daemon\\9.0-milestone-1\\com.example.internetchecker.app-debug-4:\\drawable_circle_status_bg.xml.flat",
         "source": "C:\\Users\\Zombie\\.gradle\\daemon\\9.0-milestone-1\\com.example.internetchecker.app-main-6:\\drawable\\circle_status_bg.xml"
     },
     {
-        "merged": "C:\\Users\\Zombie\\.gradle\\daemon\\9.0-milestone-1\\com.example.internetchecker.app-debug-4:\\drawable_status_accent_orange.xml.flat",
-        "source": "C:\\Users\\Zombie\\.gradle\\daemon\\9.0-milestone-1\\com.example.internetchecker.app-main-6:\\drawable\\status_accent_orange.xml"
-    },
-    {
         "merged": "C:\\Users\\Zombie\\.gradle\\daemon\\9.0-milestone-1\\com.example.internetchecker.app-debug-4:\\layout_item_last_check_site.xml.flat",
         "source": "C:\\Users\\Zombie\\.gradle\\daemon\\9.0-milestone-1\\com.example.internetchecker.app-main-6:\\layout\\item_last_check_site.xml"
+    },
+    {
+        "merged": "C:\\Users\\Zombie\\.gradle\\daemon\\9.0-milestone-1\\com.example.internetchecker.app-debug-4:\\drawable_status_accent_orange.xml.flat",
+        "source": "C:\\Users\\Zombie\\.gradle\\daemon\\9.0-milestone-1\\com.example.internetchecker.app-main-6:\\drawable\\status_accent_orange.xml"
     },
     {
         "merged": "C:\\Users\\Zombie\\.gradle\\daemon\\9.0-milestone-1\\com.example.internetchecker.app-debug-4:\\layout_dialog_results.xml.flat",
@@ -44,12 +48,12 @@
         "source": "C:\\Users\\Zombie\\.gradle\\daemon\\9.0-milestone-1\\com.example.internetchecker.app-main-6:\\drawable\\chip_error.xml"
     },
     {
-        "merged": "C:\\Users\\Zombie\\.gradle\\daemon\\9.0-milestone-1\\com.example.internetchecker.app-debug-4:\\layout_item_site_entry.xml.flat",
-        "source": "C:\\Users\\Zombie\\.gradle\\daemon\\9.0-milestone-1\\com.example.internetchecker.app-main-6:\\layout\\item_site_entry.xml"
-    },
-    {
         "merged": "C:\\Users\\Zombie\\.gradle\\daemon\\9.0-milestone-1\\com.example.internetchecker.app-debug-4:\\layout_activity_last_check.xml.flat",
         "source": "C:\\Users\\Zombie\\.gradle\\daemon\\9.0-milestone-1\\com.example.internetchecker.app-main-6:\\layout\\activity_last_check.xml"
+    },
+    {
+        "merged": "C:\\Users\\Zombie\\.gradle\\daemon\\9.0-milestone-1\\com.example.internetchecker.app-debug-4:\\layout_item_site_entry.xml.flat",
+        "source": "C:\\Users\\Zombie\\.gradle\\daemon\\9.0-milestone-1\\com.example.internetchecker.app-main-6:\\layout\\item_site_entry.xml"
     },
     {
         "merged": "C:\\Users\\Zombie\\.gradle\\daemon\\9.0-milestone-1\\com.example.internetchecker.app-debug-4:\\drawable_bg_card_rounded.xml.flat",
@@ -72,12 +76,12 @@
         "source": "C:\\Users\\Zombie\\.gradle\\daemon\\9.0-milestone-1\\com.example.internetchecker.app-main-6:\\drawable\\ic_home.xml"
     },
     {
-        "merged": "C:\\Users\\Zombie\\.gradle\\daemon\\9.0-milestone-1\\com.example.internetchecker.app-debug-4:\\anim_slide_up.xml.flat",
-        "source": "C:\\Users\\Zombie\\.gradle\\daemon\\9.0-milestone-1\\com.example.internetchecker.app-main-6:\\anim\\slide_up.xml"
-    },
-    {
         "merged": "C:\\Users\\Zombie\\.gradle\\daemon\\9.0-milestone-1\\com.example.internetchecker.app-debug-4:\\anim_fade_out.xml.flat",
         "source": "C:\\Users\\Zombie\\.gradle\\daemon\\9.0-milestone-1\\com.example.internetchecker.app-main-6:\\anim\\fade_out.xml"
+    },
+    {
+        "merged": "C:\\Users\\Zombie\\.gradle\\daemon\\9.0-milestone-1\\com.example.internetchecker.app-debug-4:\\anim_slide_up.xml.flat",
+        "source": "C:\\Users\\Zombie\\.gradle\\daemon\\9.0-milestone-1\\com.example.internetchecker.app-main-6:\\anim\\slide_up.xml"
     },
     {
         "merged": "C:\\Users\\Zombie\\.gradle\\daemon\\9.0-milestone-1\\com.example.internetchecker.app-debug-4:\\layout_activity_settings.xml.flat",
@@ -174,10 +178,6 @@
     {
         "merged": "C:\\Users\\Zombie\\.gradle\\daemon\\9.0-milestone-1\\com.example.internetchecker.app-debug-4:\\drawable_bg_button_check_pressed.xml.flat",
         "source": "C:\\Users\\Zombie\\.gradle\\daemon\\9.0-milestone-1\\com.example.internetchecker.app-main-6:\\drawable\\bg_button_check_pressed.xml"
-    },
-    {
-        "merged": "com.example.internetchecker.app-debug-4:/layout_activity_main.xml.flat",
-        "source": "com.example.internetchecker.app-main-6:/layout/activity_main.xml"
     },
     {
         "merged": "C:\\Users\\Zombie\\.gradle\\daemon\\9.0-milestone-1\\com.example.internetchecker.app-debug-4:\\drawable_ic_settings.xml.flat",

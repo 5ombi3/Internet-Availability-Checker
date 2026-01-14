@@ -5,7 +5,6 @@ import android.view.View
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
-import androidx.activity.ComponentActivity
 import com.example.internetchecker.feature.internetcheck.presentation.common.BaseActivity
 import androidx.recyclerview.widget.DividerItemDecoration
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -256,8 +255,8 @@ class LastCheckActivity : BaseActivity() {
         val totalBlack = result.totalBlackSitesChecked
         val reachableBlack = result.reachableBlackSitesCount
 
-        chipLastWhite.text = "Белый список: проверено $totalWhite, доступно $reachableWhite"
-        chipLastBlack.text = "Чёрный список: проверено $totalBlack, доступно $reachableBlack"
+        chipLastWhite.text = getString(R.string.white_list_summary, totalWhite, reachableWhite)
+        chipLastBlack.text = getString(R.string.black_list_summary, totalBlack, reachableBlack)
 
         adapterWhite.submitList(whiteSites)
         adapterBlack.submitList(blackSites)
@@ -334,10 +333,10 @@ private class LastCheckSitesAdapter :
             textUrl.text = item.url
 
             // Время выполнения запроса
-            textTime.text = "Время: ${item.durationMillis} мс"
+            textTime.text = itemView.context.getString(R.string.request_time_ms, item.durationMillis)
 
             // HTTP-код ответа (если есть)
-            textCode.text = item.httpCode?.let { "HTTP $it" } ?: ""
+            textCode.text = item.httpCode?.let { itemView.context.getString(R.string.http_code, it) } ?: ""
 
             // Устанавливаем текст и цвет в зависимости от статуса
             val (resultText, textColor) = when (item.status) {

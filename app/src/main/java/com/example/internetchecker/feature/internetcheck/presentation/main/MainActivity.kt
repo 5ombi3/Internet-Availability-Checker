@@ -18,10 +18,9 @@ import com.example.internetchecker.feature.internetcheck.data.repository.Interne
 import com.example.internetchecker.feature.internetcheck.data.repository.LastCheckRepository
 import com.example.internetchecker.feature.internetcheck.domain.usecase.RunInternetCheckUseCase
 import com.example.internetchecker.feature.notifications.LocalNotificationService
-import com.google.android.material.button.MaterialButton
-import com.google.android.material.card.MaterialCardView
 import com.google.android.material.progressindicator.CircularProgressIndicator
 import com.google.android.material.textview.MaterialTextView
+import com.google.android.material.card.MaterialCardView
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.view.View
@@ -235,8 +234,7 @@ class MainActivity : BaseActivity() {
         val textLastCheck: MaterialTextView = findViewById(R.id.textLastCheck)
         val textDuration: MaterialTextView = findViewById(R.id.textDuration)
         val textError: MaterialTextView = findViewById(R.id.textError)
-        val cardCheckNow: MaterialCardView = findViewById(R.id.cardCheckNow)
-        val buttonCheckNow: LinearLayout = findViewById(R.id.buttonCheckNow)
+                val buttonCheckNow: LinearLayout = findViewById(R.id.buttonCheckNow)
         val progressChecking: CircularProgressIndicator =
             findViewById(R.id.progressChecking)
         val cardLastCheck: MaterialCardView = findViewById(R.id.cardLastCheck)
@@ -361,8 +359,8 @@ class MainActivity : BaseActivity() {
                 val unavailable = total - available
                 val chipAvailable: android.widget.TextView? = findViewById(com.example.internetchecker.R.id.chipAvailable)
                 val chipUnavailable: android.widget.TextView? = findViewById(com.example.internetchecker.R.id.chipUnavailable)
-                chipAvailable?.text = "$available доступно"
-                chipUnavailable?.text = "$unavailable недоступно"
+                chipAvailable?.text = getString(R.string.available_count, available)
+                chipUnavailable?.text = getString(R.string.unavailable_count, unavailable)
 
                 // Ошибка (если есть)
                 if (state.errorMessage != null) {

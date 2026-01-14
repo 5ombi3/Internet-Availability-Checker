@@ -4,7 +4,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageButton
-import android.widget.Switch
+import com.google.android.material.switchmaterial.SwitchMaterial
 import android.widget.TextView
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
@@ -46,7 +46,7 @@ class SiteAdapter(
         private val onEdit: (SiteEntry) -> Unit
     ) : RecyclerView.ViewHolder(itemView) {
 
-        private val switchEnabled: Switch = itemView.findViewById(R.id.switchEnabled)
+        private val switchEnabled: SwitchMaterial = itemView.findViewById(R.id.switchEnabled)
         private val textUrl: TextView = itemView.findViewById(R.id.textUrl)
         private val buttonDelete: ImageButton = itemView.findViewById(R.id.buttonDelete)
 

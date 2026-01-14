@@ -3889,6 +3889,8 @@ string action_retry
 string androidx_startup
 string app_name
 string appbar_scrolling_view_behavior
+string available_count
+string black_list_summary
 string bottom_sheet_behavior
 string bottomsheet_action_collapse
 string bottomsheet_action_expand
@@ -3918,10 +3920,12 @@ string error_loading_sites
 string error_removing_site
 string error_saving_settings
 string error_updating_site
+string example_url
 string exposed_dropdown_menu_content_description
 string fab_transformation_scrim_behavior
 string fab_transformation_sheet_behavior
 string hide_bottom_view_on_scroll_behavior
+string http_code
 string icon_content_description
 string interval_10_min
 string interval_30_min
@@ -4037,6 +4041,7 @@ string path_password_eye
 string path_password_eye_mask_strike_through
 string path_password_eye_mask_visible
 string path_password_strike_through
+string request_time_ms
 string search_menu_title
 string searchbar_scrolling_view_behavior
 string searchview_clear_text_content_description
@@ -4086,6 +4091,8 @@ string status_unknown
 string theme_name
 string timeout_default_label
 string timeout_format_seconds
+string unavailable_count
+string white_list_summary
 style AlertDialog_AppCompat
 style AlertDialog_AppCompat_Light
 style Animation_AppCompat_Dialog

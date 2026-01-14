@@ -205,6 +205,8 @@ mipmap ic_launcher
 mipmap ic_launcher_round
 string action_retry
 string app_name
+string available_count
+string black_list_summary
 string check_duration_ms
 string check_now
 string checking_now
@@ -215,6 +217,8 @@ string error_loading_sites
 string error_removing_site
 string error_saving_settings
 string error_updating_site
+string example_url
+string http_code
 string interval_10_min
 string interval_30_min
 string interval_5_min
@@ -223,6 +227,7 @@ string interval_format_minutes
 string last_check
 string last_check_never
 string last_check_prefix
+string request_time_ms
 string settings_background_checks
 string settings_background_checks_summary
 string settings_check_interval
@@ -265,6 +270,8 @@ string status_unknown
 string theme_name
 string timeout_default_label
 string timeout_format_seconds
+string unavailable_count
+string white_list_summary
 style TabTextAppearance
 style TextAppearance.InternetChecker.BottomNavigation.Active
 style TextAppearance.InternetChecker.BottomNavigation.Inactive

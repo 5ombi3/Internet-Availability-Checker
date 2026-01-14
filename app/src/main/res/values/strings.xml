@@ -17,7 +17,7 @@
 
     <!-- Main screen -->
     <string name="check_now">Проверить сейчас</string>
-    <string name="checking_now">Проверка...</string>
+    <string name="checking_now">Проверка…</string>
     <string name="status_unknown">Статус неизвестен</string>
     <string name="status_online">Интернет доступен</string>
     <string name="status_restricted">Интернет ограничен</string>
@@ -25,6 +25,13 @@
     <string name="last_check_never">Пока не проверяли</string>
     <string name="last_check_prefix">Последняя проверка: %1$s</string>
     <string name="check_duration_ms">Время проверки: %1$d мс</string>
+    <string name="white_list_summary">Белый список: проверено %1$d, доступно %2$d</string>
+    <string name="black_list_summary">Чёрный список: проверено %1$d, доступно %2$d</string>
+    <string name="request_time_ms">Время: %1$d мс</string>
+    <string name="http_code">HTTP %1$d</string>
+    <string name="example_url">https://example.com</string>
+    <string name="available_count">%1$d доступно</string>
+    <string name="unavailable_count">%1$d недоступно</string>
 
     <!-- Settings screen (на будущее, если будешь добавлять Activity настроек) -->
     <string name="settings_title">Настройки</string>

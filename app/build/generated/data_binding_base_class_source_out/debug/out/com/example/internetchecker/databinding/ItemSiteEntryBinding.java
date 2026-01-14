@@ -5,7 +5,6 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageButton;
-import android.widget.Switch;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -13,6 +12,7 @@ import androidx.cardview.widget.CardView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import com.example.internetchecker.R;
+import com.google.android.material.switchmaterial.SwitchMaterial;
 import java.lang.NullPointerException;
 import java.lang.Override;
 import java.lang.String;
@@ -25,13 +25,13 @@ public final class ItemSiteEntryBinding implements ViewBinding {
   public final ImageButton buttonDelete;
 
   @NonNull
-  public final Switch switchEnabled;
+  public final SwitchMaterial switchEnabled;
 
   @NonNull
   public final TextView textUrl;
 
   private ItemSiteEntryBinding(@NonNull CardView rootView, @NonNull ImageButton buttonDelete,
-      @NonNull Switch switchEnabled, @NonNull TextView textUrl) {
+      @NonNull SwitchMaterial switchEnabled, @NonNull TextView textUrl) {
     this.rootView = rootView;
     this.buttonDelete = buttonDelete;
     this.switchEnabled = switchEnabled;
@@ -72,7 +72,7 @@ public final class ItemSiteEntryBinding implements ViewBinding {
       }
 
       id = R.id.switchEnabled;
-      Switch switchEnabled = ViewBindings.findChildViewById(rootView, id);
+      SwitchMaterial switchEnabled = ViewBindings.findChildViewById(rootView, id);
       if (switchEnabled == null) {
         break missingId;
       }

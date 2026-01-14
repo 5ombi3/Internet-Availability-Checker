@@ -235,7 +235,9 @@ class LocalNotificationService : NotificationService {
             .setAutoCancel(true)
             .build()
 
-        NotificationManagerCompat.from(context).notify(1, notification)
+        if (NotificationManagerCompat.from(context).areNotificationsEnabled()) {
+            NotificationManagerCompat.from(context).notify(1, notification)
+        }
     }
 
     private fun showInternetRestoredNotification(context: Context) {
@@ -247,7 +249,9 @@ class LocalNotificationService : NotificationService {
             .setAutoCancel(true)
             .build()
 
-        NotificationManagerCompat.from(context).notify(2, notification)
+        if (NotificationManagerCompat.from(context).areNotificationsEnabled()) {
+            NotificationManagerCompat.from(context).notify(2, notification)
+        }
     }
     
     private fun showCurrentStatusNotification(context: Context, status: InternetStatus) {
@@ -270,6 +274,8 @@ class LocalNotificationService : NotificationService {
             .setAutoCancel(true)
             .build()
 
-        NotificationManagerCompat.from(context).notify(3, notification)
+        if (NotificationManagerCompat.from(context).areNotificationsEnabled()) {
+            NotificationManagerCompat.from(context).notify(3, notification)
+        }
     }
 }
